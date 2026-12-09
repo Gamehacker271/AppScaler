@@ -28,7 +28,7 @@
     <!-- App list items -->
     <string name="badge_game">Game</string>
     <string name="badge_system">System</string>
-    <string name="badge_native">Native (100%)</string>
+    <string name="badge_native" formatted="false">Native (100%)</string>
     <string name="scale_percent_format">%1$d%%</string>
     <string name="resolution_dims_format">%1$d × %2$d</string>
     <string name="empty_list_title">No apps match this filter</string>
@@ -41,7 +41,7 @@
     <string name="sheet_gpu_savings_format">-%1$d%% GPU pixels</string>
     <string name="sheet_native_mode_note">Original screen resolution (no downscaling)</string>
     <string name="sheet_presets_label">Quick presets</string>
-    <string name="sheet_slider_note">Supported AOSP steps: 30%–90% (5% steps) and 100% native</string>
+    <string name="sheet_slider_note" formatted="false">Supported AOSP steps: 30%–90% (5% steps) and 100% native</string>
     <string name="btn_reset_native">Reset</string>
     <string name="btn_cancel">Cancel</string>
     <string name="btn_apply">Apply</string>

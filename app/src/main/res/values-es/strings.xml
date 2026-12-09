@@ -28,7 +28,7 @@
     <!-- App list items -->
     <string name="badge_game">Juego</string>
     <string name="badge_system">Sistema</string>
-    <string name="badge_native">Nativa (100%)</string>
+    <string name="badge_native" formatted="false">Nativa (100%)</string>
     <string name="scale_percent_format">%1$d%%</string>
     <string name="resolution_dims_format">%1$d × %2$d</string>
     <string name="empty_list_title">No hay apps en este filtro</string>
@@ -41,7 +41,7 @@
     <string name="sheet_gpu_savings_format">-%1$d%% píxeles en GPU</string>
     <string name="sheet_native_mode_note">Resolución original de pantalla (sin escalado)</string>
     <string name="sheet_presets_label">Ajustes rápidos</string>
-    <string name="sheet_slider_note">Pasos AOSP compatibles: 30%–90% (de 5% en 5%) y 100% nativa</string>
+    <string name="sheet_slider_note" formatted="false">Pasos AOSP compatibles: 30%–90% (de 5% en 5%) y 100% nativa</string>
     <string name="btn_reset_native">Restablecer</string>
     <string name="btn_cancel">Cancelar</string>
     <string name="btn_apply">Aplicar</string>

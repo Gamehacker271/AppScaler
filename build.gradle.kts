@@ -56,7 +56,7 @@ val packageKitchenSystemZip by tasks.registering(Zip::class) {
     from(layout.projectDirectory.dir("packaging/kitchen/system")) {
         into("system")
     }
-    from({ resolveBuiltApk() }) {
+    from(provider { resolveBuiltApk() }) {
         into("system/priv-app/AppScaler")
         rename { "AppScaler.apk" }
     }
@@ -70,7 +70,7 @@ val packageKitchenProductZip by tasks.registering(Zip::class) {
     from(layout.projectDirectory.dir("packaging/kitchen/product")) {
         into("product")
     }
-    from({ resolveBuiltApk() }) {
+    from(provider { resolveBuiltApk() }) {
         into("product/priv-app/AppScaler")
         rename { "AppScaler.apk" }
     }
@@ -88,7 +88,7 @@ val packageMagiskModule by tasks.registering(Zip::class) {
     destinationDirectory.set(distDir)
     archiveFileName.set("AppScaler-magisk-ksu.zip")
     from(layout.projectDirectory.dir("packaging/magisk-module"))
-    from({ resolveBuiltApk() }) {
+    from(provider { resolveBuiltApk() }) {
         into("system/priv-app/AppScaler")
         rename { "AppScaler.apk" }
     }
