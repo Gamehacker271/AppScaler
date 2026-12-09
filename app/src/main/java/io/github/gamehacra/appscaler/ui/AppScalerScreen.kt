@@ -37,22 +37,22 @@ import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ErrorOutline
-import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SettingsApplications
 import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -61,10 +61,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SnackbarHost
@@ -97,31 +100,45 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.gamehacra.appscaler.BuildConfig
 import io.github.gamehacra.appscaler.R
 import io.github.gamehacra.appscaler.compat.DownscaleChangeIds
 import io.github.gamehacra.appscaler.compat.PrivilegeChecker
 import io.github.gamehacra.appscaler.compat.PrivilegeStatus
 import io.github.gamehacra.appscaler.data.AppFilter
+import io.github.gamehacra.appscaler.data.LocaleHelper
 import io.github.gamehacra.appscaler.data.ManagedApp
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppScalerScreen(viewModel: AppScalerViewModel) {
+fun AppScalerScreen(
+    viewModel: AppScalerViewModel,
+    onLanguageSelected: (String) -> Unit
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
     var searchExpanded by rememberSaveable { mutableStateOf(false) }
-    var menuExpanded by remember { mutableStateOf(false) }
 
-    LaunchedEffect(state.snackbarMessage) {
-        val message = state.snackbarMessage
-        if (!message.isNullOrBlank()) {
-            snackbarHostState.showSnackbar(message)
-            viewModel.clearSnackbar()
+    LaunchedEffect(state.snackbarEvent) {
+        val event = state.snackbarEvent ?: return@LaunchedEffect
+        val message = when (event) {
+            is SnackbarEvent.ApplyFailed ->
+                context.getString(R.string.msg_apply_failed, event.errorMessage)
+            is SnackbarEvent.Reapplied ->
+                context.getString(R.string.msg_reapplied_summary, event.succeeded, event.total)
+            SnackbarEvent.NothingToReapply ->
+                context.getString(R.string.msg_nothing_to_reapply)
+            is SnackbarEvent.ResetAllDone ->
+                context.getString(R.string.msg_reset_all_done, event.count)
+            is SnackbarEvent.LaunchFailed ->
+                context.getString(R.string.msg_launch_failed, event.appLabel)
         }
+        snackbarHostState.showSnackbar(message)
+        viewModel.clearSnackbar()
     }
 
     Scaffold(
@@ -174,64 +191,10 @@ fun AppScalerScreen(viewModel: AppScalerViewModel) {
                             )
                         }
                     }
-                    IconButton(onClick = { menuExpanded = true }) {
+                    IconButton(onClick = viewModel::openSettingsSheet) {
                         Icon(
-                            imageVector = Icons.Rounded.MoreVert,
-                            contentDescription = stringResource(R.string.action_more_options)
-                        )
-                    }
-                    DropdownMenu(
-                        expanded = menuExpanded,
-                        onDismissRequest = { menuExpanded = false }
-                    ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.menu_diagnostics)) },
-                            leadingIcon = { Icon(Icons.Rounded.Build, contentDescription = null) },
-                            onClick = {
-                                menuExpanded = false
-                                viewModel.openDiagnostics()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.menu_reapply_all)) },
-                            leadingIcon = { Icon(Icons.Rounded.Refresh, contentDescription = null) },
-                            onClick = {
-                                menuExpanded = false
-                                viewModel.reapplyAllSaved()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.menu_show_non_launchable)) },
-                            trailingIcon = {
-                                Switch(
-                                    checked = state.showNonLaunchable,
-                                    onCheckedChange = null
-                                )
-                            },
-                            onClick = {
-                                viewModel.toggleShowNonLaunchable()
-                            }
-                        )
-                        HorizontalDivider()
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = stringResource(R.string.menu_reset_all),
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    Icons.Rounded.RestartAlt,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.error
-                                )
-                            },
-                            enabled = state.modifiedCount > 0,
-                            onClick = {
-                                menuExpanded = false
-                                viewModel.openResetAllDialog()
-                            }
+                            imageVector = Icons.Rounded.Settings,
+                            contentDescription = stringResource(R.string.action_settings)
                         )
                     }
                 }
@@ -383,16 +346,43 @@ fun AppScalerScreen(viewModel: AppScalerViewModel) {
                 if (launchIntent != null) {
                     runCatching { context.startActivity(launchIntent) }
                         .onFailure {
-                            viewModel.showSnackbar(
-                                context.getString(R.string.msg_launch_failed, prompt.appLabel)
-                            )
+                            viewModel.emitLaunchFailed(prompt.appLabel)
                         }
                 } else {
-                    viewModel.showSnackbar(
-                        context.getString(R.string.msg_launch_failed, prompt.appLabel)
-                    )
+                    viewModel.emitLaunchFailed(prompt.appLabel)
                 }
             }
+        )
+    }
+
+    if (state.showSettingsSheet) {
+        SettingsBottomSheet(
+            selectedLanguageTag = state.selectedLanguageTag,
+            showNonLaunchable = state.showNonLaunchable,
+            modifiedCount = state.modifiedCount,
+            onDismiss = viewModel::dismissSettingsSheet,
+            onOpenLanguagePicker = viewModel::openLanguageDialog,
+            onToggleNonLaunchable = viewModel::toggleShowNonLaunchable,
+            onReapplyAll = {
+                viewModel.dismissSettingsSheet()
+                viewModel.reapplyAllSaved()
+            },
+            onOpenDiagnostics = {
+                viewModel.dismissSettingsSheet()
+                viewModel.openDiagnostics()
+            },
+            onOpenResetAll = {
+                viewModel.dismissSettingsSheet()
+                viewModel.openResetAllDialog()
+            }
+        )
+    }
+
+    if (state.showLanguageDialog) {
+        LanguagePickerDialog(
+            selectedTag = state.selectedLanguageTag,
+            onDismiss = viewModel::dismissLanguageDialog,
+            onSelectLanguage = onLanguageSelected
         )
     }
 
@@ -1060,6 +1050,202 @@ private fun DiagnosticLine(label: String, value: String) {
             text = value,
             style = MaterialTheme.typography.bodySmall
         )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SettingsBottomSheet(
+    selectedLanguageTag: String,
+    showNonLaunchable: Boolean,
+    modifiedCount: Int,
+    onDismiss: () -> Unit,
+    onOpenLanguagePicker: () -> Unit,
+    onToggleNonLaunchable: () -> Unit,
+    onReapplyAll: () -> Unit,
+    onOpenDiagnostics: () -> Unit,
+    onOpenResetAll: () -> Unit
+) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val currentLanguageLabel = if (selectedLanguageTag.isBlank()) {
+        stringResource(R.string.language_system_default)
+    } else {
+        LocaleHelper.findLanguage(selectedLanguageTag)?.nativeName
+            ?: stringResource(R.string.language_system_default)
+    }
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(bottom = 20.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.settings_title),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
+            )
+
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.settings_language)) },
+                supportingContent = { Text(currentLanguageLabel) },
+                leadingContent = {
+                    Icon(Icons.Rounded.Language, contentDescription = null)
+                },
+                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                modifier = Modifier.clickable(onClick = onOpenLanguagePicker)
+            )
+
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.menu_show_non_launchable)) },
+                supportingContent = { Text(stringResource(R.string.settings_non_launchable_subtitle)) },
+                leadingContent = {
+                    Icon(Icons.Rounded.Visibility, contentDescription = null)
+                },
+                trailingContent = {
+                    Switch(
+                        checked = showNonLaunchable,
+                        onCheckedChange = { onToggleNonLaunchable() }
+                    )
+                },
+                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                modifier = Modifier.clickable(onClick = onToggleNonLaunchable)
+            )
+
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.menu_reapply_all)) },
+                leadingContent = {
+                    Icon(Icons.Rounded.Refresh, contentDescription = null)
+                },
+                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                modifier = Modifier.clickable(onClick = onReapplyAll)
+            )
+
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.menu_diagnostics)) },
+                leadingContent = {
+                    Icon(Icons.Rounded.Build, contentDescription = null)
+                },
+                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                modifier = Modifier.clickable(onClick = onOpenDiagnostics)
+            )
+
+            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+            ListItem(
+                headlineContent = {
+                    Text(
+                        text = stringResource(R.string.menu_reset_all),
+                        color = if (modifiedCount > 0) {
+                            MaterialTheme.colorScheme.error
+                        } else {
+                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        }
+                    )
+                },
+                leadingContent = {
+                    Icon(
+                        imageVector = Icons.Rounded.RestartAlt,
+                        contentDescription = null,
+                        tint = if (modifiedCount > 0) {
+                            MaterialTheme.colorScheme.error
+                        } else {
+                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        }
+                    )
+                },
+                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                modifier = if (modifiedCount > 0) {
+                    Modifier.clickable(onClick = onOpenResetAll)
+                } else {
+                    Modifier
+                }
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.settings_about_format, BuildConfig.VERSION_NAME),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun LanguagePickerDialog(
+    selectedTag: String,
+    onDismiss: () -> Unit,
+    onSelectLanguage: (String) -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Rounded.Language, contentDescription = null) },
+        title = { Text(stringResource(R.string.settings_choose_language)) },
+        text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(400.dp)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                LanguageOptionRow(
+                    title = stringResource(R.string.language_system_default),
+                    subtitle = null,
+                    selected = selectedTag.isBlank(),
+                    onClick = { onSelectLanguage("") }
+                )
+                LocaleHelper.SUPPORTED_LANGUAGES.forEach { lang ->
+                    LanguageOptionRow(
+                        title = lang.nativeName,
+                        subtitle = lang.englishName,
+                        selected = selectedTag.equals(lang.tag, ignoreCase = true),
+                        onClick = { onSelectLanguage(lang.tag) }
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.btn_cancel))
+            }
+        }
+    )
+}
+
+@Composable
+private fun LanguageOptionRow(
+    title: String,
+    subtitle: String?,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 4.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RadioButton(selected = selected, onClick = onClick)
+        Spacer(modifier = Modifier.width(8.dp))
+        Column {
+            Text(text = title, style = MaterialTheme.typography.bodyLarge)
+            if (!subtitle.isNullOrBlank() && subtitle != title) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
     }
 }
 

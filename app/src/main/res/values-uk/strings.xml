@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <string name="search_apps_hint">Пошук за назвою або пакетом…</string>
+    <string name="action_search">Пошук</string>
+    <string name="action_clear_search">Очистити пошук</string>
+    <string name="action_settings">Налаштування</string>
+    <string name="menu_diagnostics">Діагностика привілеїв</string>
+    <string name="menu_reapply_all">Повторно застосувати масштаби</string>
+    <string name="menu_show_non_launchable">Показувати пакети без значка</string>
+    <string name="menu_reset_all">Скинути всі роздільні здатності</string>
+
+    <string name="settings_title">Налаштування</string>
+    <string name="settings_language">Мова</string>
+    <string name="settings_choose_language">Оберіть мову</string>
+    <string name="language_system_default">Системна за замовчуванням</string>
+    <string name="settings_non_launchable_subtitle">Включати фонові пакети та пакети без значка</string>
+    <string name="settings_about_format">AppScaler v%1$s • Відкритий код Apache-2.0</string>
+
+    <string name="filter_user">Користувача</string>
+    <string name="filter_system">Системні</string>
+    <string name="filter_games">Ігри</string>
+    <string name="filter_all">Усі</string>
+    <string name="filter_modified_count">Змінені (%1$d)</string>
+    <string name="screen_resolution_badge">Екран %1$d × %2$d</string>
+
+    <string name="priv_warning_title">Бракує привілейованих дозволів</string>
+    <string name="priv_warning_body">AppScaler потребує встановлення як priv-app (ROM, Android Kitchen або модуль Magisk/KernelSU), щоб змінювати роздільну здатність програм без root і ADB.</string>
+    <string name="priv_warning_action">Переглянути діагностику</string>
+
+    <string name="badge_game">Гра</string>
+    <string name="badge_system">Система</string>
+    <string name="badge_native" formatted="false">Рідна (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">Немає відповідних програм</string>
+    <string name="empty_list_subtitle">Спробуйте змінити вкладку категорії або очистити пошук.</string>
+
+    <string name="sheet_scale_title">Масштаб роздільної здатності програми</string>
+    <string name="sheet_native_label">Рідна</string>
+    <string name="sheet_target_label">Цільова</string>
+    <string name="sheet_gpu_savings_format">-%1$d%% пікселів GPU</string>
+    <string name="sheet_native_mode_note">Оригінальна роздільна здатність екрана (без зменшення)</string>
+    <string name="sheet_presets_label">Швидкий вибір</string>
+    <string name="sheet_slider_note" formatted="false">Підтримувані кроки AOSP: 30%–90% (крок 5%) і 100% рідна</string>
+    <string name="btn_reset_native">Скинути</string>
+    <string name="btn_cancel">Скасувати</string>
+    <string name="btn_apply">Застосувати</string>
+
+    <string name="launch_dialog_title_applied">Роздільну здатність оновлено</string>
+    <string name="launch_dialog_title_reset">Роздільну здатність відновлено</string>
+    <string name="launch_dialog_body_applied">Для %1$s встановлено %2$d%% (%3$d × %4$d) і програму перезапущено.\n\nВідкрити %1$s зараз?</string>
+    <string name="launch_dialog_body_reset">Для %1$s відновлено рідні 100%% (%2$d × %3$d) і програму перезапущено.\n\nВідкрити %1$s зараз?</string>
+    <string name="launch_dialog_body_no_launcher">%1$s оновлено до %2$d%% і перезапущено. Цей пакет не має активності запуску.</string>
+    <string name="btn_later">Пізніше</string>
+    <string name="btn_open_app">Відкрити</string>
+    <string name="btn_ok">ОК</string>
+
+    <string name="diag_title">Діагностика системи та привілеїв</string>
+    <string name="diag_status_ready">Готово (priv-app активний)</string>
+    <string name="diag_status_missing">Бракує обов\'язкових дозволів priv-app</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / Апаратне забезпечення</string>
+    <string name="diag_install_path">Шлях APK</string>
+    <string name="diag_priv_flag">Встановлено як priv-app</string>
+    <string name="diag_permissions_header">Дозволи</string>
+    <string name="diag_yes">Надано</string>
+    <string name="diag_no">Відхилено</string>
+    <string name="diag_true">Так</string>
+    <string name="diag_false">Ні</string>
+
+    <string name="reset_all_title">Скинути всі роздільні здатності?</string>
+    <string name="reset_all_body">Це поверне %1$d змінених програм до 100%% рідної роздільної здатності та примусово зупинить їх.</string>
+    <string name="btn_reset_all_confirm">Скинути все</string>
+
+    <string name="msg_apply_failed">Не вдалося застосувати масштаб: %1$s</string>
+    <string name="msg_reapplied_summary">Повторно застосовано %1$d з %2$d збережених налаштувань</string>
+    <string name="msg_nothing_to_reapply">Немає збережених налаштувань</string>
+    <string name="msg_reset_all_done">Відновлено %1$d програм до рідної роздільної здатності</string>
+    <string name="msg_launch_failed">Не вдалося відкрити %1$s</string>
+</resources>

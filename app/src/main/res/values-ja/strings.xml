@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <string name="search_apps_hint">名前またはパッケージ名で検索…</string>
+    <string name="action_search">検索</string>
+    <string name="action_clear_search">検索をクリア</string>
+    <string name="action_settings">設定</string>
+    <string name="menu_diagnostics">特権の診断</string>
+    <string name="menu_reapply_all">保存済みスケールを再適用</string>
+    <string name="menu_show_non_launchable">ランチャー非表示のパッケージを表示</string>
+    <string name="menu_reset_all">すべての解像度をリセット</string>
+
+    <string name="settings_title">設定</string>
+    <string name="settings_language">言語</string>
+    <string name="settings_choose_language">言語を選択</string>
+    <string name="language_system_default">システムのデフォルト</string>
+    <string name="settings_non_launchable_subtitle">バックグラウンドやアイコンなしのパッケージを含む</string>
+    <string name="settings_about_format">AppScaler v%1$s • Apache-2.0 オープンソース</string>
+
+    <string name="filter_user">ユーザー</string>
+    <string name="filter_system">システム</string>
+    <string name="filter_games">ゲーム</string>
+    <string name="filter_all">すべて</string>
+    <string name="filter_modified_count">変更済み (%1$d)</string>
+    <string name="screen_resolution_badge">画面 %1$d × %2$d</string>
+
+    <string name="priv_warning_title">特権パーミッションが不足しています</string>
+    <string name="priv_warning_body">RootやADBなしでアプリごとの解像度を変更するには、AppScalerをpriv-app（ROM、Android Kitchen、またはMagisk/KernelSUモジュール）としてインストールする必要があります。</string>
+    <string name="priv_warning_action">診断を表示</string>
+
+    <string name="badge_game">ゲーム</string>
+    <string name="badge_system">システム</string>
+    <string name="badge_native" formatted="false">ネイティブ (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">一致するアプリがありません</string>
+    <string name="empty_list_subtitle">カテゴリタブを切り替えるか、検索語をクリアしてください。</string>
+
+    <string name="sheet_scale_title">アプリごとの解像度スケール</string>
+    <string name="sheet_native_label">ネイティブ</string>
+    <string name="sheet_target_label">適用後</string>
+    <string name="sheet_gpu_savings_format">GPUピクセル %1$d%% 削減</string>
+    <string name="sheet_native_mode_note">元の画面解像度（ダウンスケールなし）</string>
+    <string name="sheet_presets_label">クイックプリセット</string>
+    <string name="sheet_slider_note" formatted="false">対応AOSPステップ: 30%–90%（5%刻み）および100%ネイティブ</string>
+    <string name="btn_reset_native">リセット</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_apply">適用</string>
+
+    <string name="launch_dialog_title_applied">解像度を更新しました</string>
+    <string name="launch_dialog_title_reset">解像度を復元しました</string>
+    <string name="launch_dialog_body_applied">%1$s を %2$d%%（%3$d × %4$d）に設定して再起動しました。\n\n今すぐ %1$s を開きますか？</string>
+    <string name="launch_dialog_body_reset">%1$s をネイティブ 100%%（%2$d × %3$d）に復元して再起動しました。\n\n今すぐ %1$s を開きますか？</string>
+    <string name="launch_dialog_body_no_launcher">%1$s を %2$d%% に更新して再起動しました。このパッケージには直接開けるアクティビティがありません。</string>
+    <string name="btn_later">後で</string>
+    <string name="btn_open_app">アプリを開く</string>
+    <string name="btn_ok">OK</string>
+
+    <string name="diag_title">システムと特権の診断</string>
+    <string name="diag_status_ready">準備完了（priv-app有効）</string>
+    <string name="diag_status_missing">必要なpriv-app権限がありません</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / ハードウェア</string>
+    <string name="diag_install_path">APKパス</string>
+    <string name="diag_priv_flag">priv-appとしてインストール済み</string>
+    <string name="diag_permissions_header">権限</string>
+    <string name="diag_yes">許可済み</string>
+    <string name="diag_no">拒否</string>
+    <string name="diag_true">はい</string>
+    <string name="diag_false">いいえ</string>
+
+    <string name="reset_all_title">すべての解像度をリセットしますか？</string>
+    <string name="reset_all_body">変更された %1$d 個のアプリを100%%のネイティブ解像度に戻して強制停止します。</string>
+    <string name="btn_reset_all_confirm">すべてリセット</string>
+
+    <string name="msg_apply_failed">スケールの適用に失敗しました: %1$s</string>
+    <string name="msg_reapplied_summary">保存された設定 %2$d 件中 %1$d 件を再適用しました</string>
+    <string name="msg_nothing_to_reapply">再適用する設定がありません</string>
+    <string name="msg_reset_all_done">%1$d 個のアプリをネイティブ解像度に戻しました</string>
+    <string name="msg_launch_failed">%1$s を開けませんでした</string>
+</resources>

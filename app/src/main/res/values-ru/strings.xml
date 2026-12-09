@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <string name="search_apps_hint">Поиск по названию или пакету…</string>
+    <string name="action_search">Поиск</string>
+    <string name="action_clear_search">Очистить поиск</string>
+    <string name="action_settings">Настройки</string>
+    <string name="menu_diagnostics">Диагностика привилегий</string>
+    <string name="menu_reapply_all">Применить сохранённые масштабы</string>
+    <string name="menu_show_non_launchable">Показывать пакеты без значка</string>
+    <string name="menu_reset_all">Сбросить все разрешения</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_choose_language">Выберите язык</string>
+    <string name="language_system_default">По умолчанию (система)</string>
+    <string name="settings_non_launchable_subtitle">Включать фоновые и системные пакеты без запуска</string>
+    <string name="settings_about_format">AppScaler v%1$s • Открытый код Apache-2.0</string>
+
+    <string name="filter_user">Пользовательские</string>
+    <string name="filter_system">Системные</string>
+    <string name="filter_games">Игры</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_modified_count">Изменённые (%1$d)</string>
+    <string name="screen_resolution_badge">Экран %1$d × %2$d</string>
+
+    <string name="priv_warning_title">Нет привилегированных разрешений</string>
+    <string name="priv_warning_body">AppScaler должен быть установлен как priv-app (ROM, Android Kitchen или модуль Magisk/KernelSU) для изменения разрешения без root и ADB.</string>
+    <string name="priv_warning_action">Открыть диагностику</string>
+
+    <string name="badge_game">Игра</string>
+    <string name="badge_system">Система</string>
+    <string name="badge_native" formatted="false">Родное (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">Нет приложений по фильтру</string>
+    <string name="empty_list_subtitle">Попробуйте сменить категорию или очистить поиск.</string>
+
+    <string name="sheet_scale_title">Масштаб разрешения приложения</string>
+    <string name="sheet_native_label">Родное</string>
+    <string name="sheet_target_label">Целевое</string>
+    <string name="sheet_gpu_savings_format">-%1$d%% пикселей GPU</string>
+    <string name="sheet_native_mode_note">Исходное разрешение экрана (без масштабирования)</string>
+    <string name="sheet_presets_label">Быстрый выбор</string>
+    <string name="sheet_slider_note" formatted="false">Поддерживаемые шаги AOSP: 30%–90% (шаг 5%) и 100%</string>
+    <string name="btn_reset_native">Сброс</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="btn_apply">Применить</string>
+
+    <string name="launch_dialog_title_applied">Разрешение обновлено</string>
+    <string name="launch_dialog_title_reset">Разрешение восстановлено</string>
+    <string name="launch_dialog_body_applied">Для %1$s установлен масштаб %2$d%% (%3$d × %4$d), приложение перезапущено.\n\nОткрыть %1$s прямо сейчас?</string>
+    <string name="launch_dialog_body_reset">Для %1$s восстановлено родное разрешение 100%% (%2$d × %3$d), приложение перезапущено.\n\nОткрыть %1$s прямо сейчас?</string>
+    <string name="launch_dialog_body_no_launcher">Масштаб %1$s обновлён до %2$d%%, пакет перезапущен. У этого пакета нет точки запуска.</string>
+    <string name="btn_later">Позже</string>
+    <string name="btn_open_app">Открыть</string>
+    <string name="btn_ok">ОК</string>
+
+    <string name="diag_title">Диагностика системы и прав</string>
+    <string name="diag_status_ready">Готово (priv-app активен)</string>
+    <string name="diag_status_missing">Не хватает прав priv-app</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / Оборудование</string>
+    <string name="diag_install_path">Путь к APK</string>
+    <string name="diag_priv_flag">Установлено как priv-app</string>
+    <string name="diag_permissions_header">Разрешения</string>
+    <string name="diag_yes">Выдано</string>
+    <string name="diag_no">Отказано</string>
+    <string name="diag_true">Да</string>
+    <string name="diag_false">Нет</string>
+
+    <string name="reset_all_title">Сбросить все разрешения?</string>
+    <string name="reset_all_body">Для %1$d изменённых приложений будет возвращено родное разрешение 100%% с принудительной остановкой.</string>
+    <string name="btn_reset_all_confirm">Сбросить все</string>
+
+    <string name="msg_apply_failed">Ошибка применения масштаба: %1$s</string>
+    <string name="msg_reapplied_summary">Повторно применено %1$d из %2$d настроек</string>
+    <string name="msg_nothing_to_reapply">Нет сохранённых настроек</string>
+    <string name="msg_reset_all_done">Восстановлено %1$d приложений</string>
+    <string name="msg_launch_failed">Не удалось открыть %1$s</string>
+</resources>

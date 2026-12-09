@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <string name="search_apps_hint">नाम या पैकेज से खोजें…</string>
+    <string name="action_search">खोजें</string>
+    <string name="action_clear_search">खोज साफ़ करें</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="menu_diagnostics">विशेषाधिकार जांच</string>
+    <string name="menu_reapply_all">सहेजे गए स्केल पुनः लागू करें</string>
+    <string name="menu_show_non_launchable">बिना लॉन्चर वाले पैकेज दिखाएं</string>
+    <string name="menu_reset_all">सभी रिज़ॉल्यूशन रीसेट करें</string>
+
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_choose_language">भाषा चुनें</string>
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_non_launchable_subtitle">बैकग्राउंड या बिना आइकन वाले पैकेज शामिल करें</string>
+    <string name="settings_about_format">AppScaler v%1$s • Apache-2.0 ओपन सोर्स</string>
+
+    <string name="filter_user">उपयोगकर्ता</string>
+    <string name="filter_system">सिस्टम</string>
+    <string name="filter_games">गेम्स</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_modified_count">बदले गए (%1$d)</string>
+    <string name="screen_resolution_badge">स्क्रीन %1$d × %2$d</string>
+
+    <string name="priv_warning_title">विशेषाधिकार अनुमतियां उपलब्ध नहीं हैं</string>
+    <string name="priv_warning_body">बिना रूट या ADB के प्रति-ऐप रिज़ॉल्यूशन बदलने के लिए AppScaler को priv-app (ROM, Android Kitchen या Magisk/KernelSU मॉड्यूल) के रूप में इंस्टॉल करना आवश्यक है।</string>
+    <string name="priv_warning_action">जांच देखें</string>
+
+    <string name="badge_game">गेम</string>
+    <string name="badge_system">सिस्टम</string>
+    <string name="badge_native" formatted="false">मूल (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">इस फ़िल्टर से कोई ऐप मेल नहीं खाता</string>
+    <string name="empty_list_subtitle">श्रेणी बदलने या खोज शब्द साफ़ करने का प्रयास करें।</string>
+
+    <string name="sheet_scale_title">प्रति-ऐप रिज़ॉल्यूशन स्केल</string>
+    <string name="sheet_native_label">मूल</string>
+    <string name="sheet_target_label">लक्ष्य</string>
+    <string name="sheet_gpu_savings_format">-%1$d%% GPU पिक्सेल</string>
+    <string name="sheet_native_mode_note">मूल स्क्रीन रिज़ॉल्यूशन (कोई डाउनस्केलिंग नहीं)</string>
+    <string name="sheet_presets_label">त्वरित प्रीसेट</string>
+    <string name="sheet_slider_note" formatted="false">समर्थित AOSP चरण: 30%–90% (5% अंतराल) और 100% मूल</string>
+    <string name="btn_reset_native">रीसेट</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="btn_apply">लागू करें</string>
+
+    <string name="launch_dialog_title_applied">रिज़ॉल्यूशन अपडेट किया गया</string>
+    <string name="launch_dialog_title_reset">रिज़ॉल्यूशन बहाल किया गया</string>
+    <string name="launch_dialog_body_applied">%1$s को %2$d%% (%3$d × %4$d) पर स्केल करके पुनः आरंभ किया गया।\n\nक्या आप अभी %1$s को सीधे खोलना चाहते हैं?</string>
+    <string name="launch_dialog_body_reset">%1$s को मूल 100%% (%2$d × %3$d) पर बहाल करके पुनः आरंभ किया गया।\n\nक्या आप अभी %1$s को सीधे खोलना चाहते हैं?</string>
+    <string name="launch_dialog_body_no_launcher">%1$s को %2$d%% पर अपडेट करके पुनः आरंभ किया गया। इस पैकेज में सीधे खोलने के लिए कोई लॉन्चर गतिविधि नहीं है।</string>
+    <string name="btn_later">बाद में</string>
+    <string name="btn_open_app">ऐप खोलें</string>
+    <string name="btn_ok">ठीक है</string>
+
+    <string name="diag_title">सिस्टम और विशेषाधिकार जांच</string>
+    <string name="diag_status_ready">तैयार (priv-app सक्रिय)</string>
+    <string name="diag_status_missing">आवश्यक priv-app अनुमतियां गायब हैं</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / हार्डवेयर</string>
+    <string name="diag_install_path">APK पथ</string>
+    <string name="diag_priv_flag">priv-app के रूप में इंस्टॉल</string>
+    <string name="diag_permissions_header">अनुमतियां</string>
+    <string name="diag_yes">स्वीकृत</string>
+    <string name="diag_no">अस्वीकृत</string>
+    <string name="diag_true">हां</string>
+    <string name="diag_false">नहीं</string>
+
+    <string name="reset_all_title">सभी रिज़ॉल्यूशन रीसेट करें?</string>
+    <string name="reset_all_body">यह %1$d बदले गए ऐप को 100%% मूल रिज़ॉल्यूशन पर वापस लाएगा और उन्हें बलपूर्वक बंद करेगा।</string>
+    <string name="btn_reset_all_confirm">सभी रीसेट करें</string>
+
+    <string name="msg_apply_failed">स्केल लागू करने में विफल: %1$s</string>
+    <string name="msg_reapplied_summary">%2$d में से %1$d सहेजी गई सेटिंग्स पुनः लागू की गईं</string>
+    <string name="msg_nothing_to_reapply">पुनः लागू करने के लिए कोई सहेजी गई सेटिंग नहीं</string>
+    <string name="msg_reset_all_done">%1$d ऐप को मूल रिज़ॉल्यूशन पर बहाल किया गया</string>
+    <string name="msg_launch_failed">%1$s को खोला नहीं जा सका</string>
+</resources>

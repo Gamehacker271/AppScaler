@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <string name="search_apps_hint">Cari nama atau paket…</string>
+    <string name="action_search">Cari</string>
+    <string name="action_clear_search">Hapus pencarian</string>
+    <string name="action_settings">Setelan</string>
+    <string name="menu_diagnostics">Diagnostik hak istimewa</string>
+    <string name="menu_reapply_all">Terapkan ulang skala tersimpan</string>
+    <string name="menu_show_non_launchable">Tampilkan paket tanpa peluncur</string>
+    <string name="menu_reset_all">Setel ulang semua resolusi</string>
+
+    <string name="settings_title">Setelan</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_choose_language">Pilih bahasa</string>
+    <string name="language_system_default">Default sistem</string>
+    <string name="settings_non_launchable_subtitle">Sertakan paket latar belakang atau tanpa ikon</string>
+    <string name="settings_about_format">AppScaler v%1$s • Sumber Terbuka Apache-2.0</string>
+
+    <string name="filter_user">Pengguna</string>
+    <string name="filter_system">Sistem</string>
+    <string name="filter_games">Game</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_modified_count">Diubah (%1$d)</string>
+    <string name="screen_resolution_badge">Layar %1$d × %2$d</string>
+
+    <string name="priv_warning_title">Izin istimewa tidak tersedia</string>
+    <string name="priv_warning_body">AppScaler memerlukan instalasi priv-app (ROM, Android Kitchen, atau modul Magisk/KernelSU) untuk mengubah skala resolusi per aplikasi tanpa root atau ADB.</string>
+    <string name="priv_warning_action">Lihat diagnostik</string>
+
+    <string name="badge_game">Game</string>
+    <string name="badge_system">Sistem</string>
+    <string name="badge_native" formatted="false">Asli (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">Tidak ada aplikasi yang cocok</string>
+    <string name="empty_list_subtitle">Coba ubah tab kategori atau hapus kata pencarian.</string>
+
+    <string name="sheet_scale_title">Skala resolusi per aplikasi</string>
+    <string name="sheet_native_label">Asli</string>
+    <string name="sheet_target_label">Target</string>
+    <string name="sheet_gpu_savings_format">-%1$d%% piksel GPU</string>
+    <string name="sheet_native_mode_note">Resolusi layar asli (tanpa downscaling)</string>
+    <string name="sheet_presets_label">Preset cepat</string>
+    <string name="sheet_slider_note" formatted="false">Langkah AOSP yang didukung: 30%–90% (kelipatan 5%) dan 100% asli</string>
+    <string name="btn_reset_native">Setel ulang</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_apply">Terapkan</string>
+
+    <string name="launch_dialog_title_applied">Resolusi diperbarui</string>
+    <string name="launch_dialog_title_reset">Resolusi dipulihkan</string>
+    <string name="launch_dialog_body_applied">%1$s diskalakan ke %2$d%% (%3$d × %4$d) dan dimulai ulang.\n\nApakah Anda ingin membuka %1$s langsung sekarang?</string>
+    <string name="launch_dialog_body_reset">%1$s dikembalikan ke resolusi asli 100%% (%2$d × %3$d) dan dimulai ulang.\n\nApakah Anda ingin membuka %1$s langsung sekarang?</string>
+    <string name="launch_dialog_body_no_launcher">%1$s diperbarui ke %2$d%% dan dimulai ulang. Paket ini tidak memiliki aktivitas peluncur.</string>
+    <string name="btn_later">Nanti</string>
+    <string name="btn_open_app">Buka aplikasi</string>
+    <string name="btn_ok">OKE</string>
+
+    <string name="diag_title">Diagnostik sistem &amp; hak istimewa</string>
+    <string name="diag_status_ready">Siap (priv-app aktif)</string>
+    <string name="diag_status_missing">Izin priv-app yang diperlukan tidak ada</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / Perangkat Keras</string>
+    <string name="diag_install_path">Jalur APK</string>
+    <string name="diag_priv_flag">Terpasang sebagai priv-app</string>
+    <string name="diag_permissions_header">Izin</string>
+    <string name="diag_yes">Diizinkan</string>
+    <string name="diag_no">Ditolak</string>
+    <string name="diag_true">Ya</string>
+    <string name="diag_false">Tidak</string>
+
+    <string name="reset_all_title">Setel ulang semua resolusi?</string>
+    <string name="reset_all_body">Ini akan mengembalikan %1$d aplikasi yang diubah ke resolusi asli 100%% dan menghentikannya secara paksa.</string>
+    <string name="btn_reset_all_confirm">Setel ulang semua</string>
+
+    <string name="msg_apply_failed">Gagal menerapkan skala: %1$s</string>
+    <string name="msg_reapplied_summary">Menerapkan ulang %1$d dari %2$d konfigurasi tersimpan</string>
+    <string name="msg_nothing_to_reapply">Tidak ada konfigurasi tersimpan</string>
+    <string name="msg_reset_all_done">%1$d aplikasi dikembalikan ke resolusi asli</string>
+    <string name="msg_launch_failed">Tidak dapat membuka %1$s</string>
+</resources>

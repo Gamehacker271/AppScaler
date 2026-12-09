@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <string name="search_apps_hint">앱 이름 또는 패키지 검색…</string>
+    <string name="action_search">검색</string>
+    <string name="action_clear_search">검색 지우기</string>
+    <string name="action_settings">설정</string>
+    <string name="menu_diagnostics">권한 진단</string>
+    <string name="menu_reapply_all">저장된 배율 다시 적용</string>
+    <string name="menu_show_non_launchable">실행 아이콘이 없는 패키지 표시</string>
+    <string name="menu_reset_all">모든 해상도 초기화</string>
+
+    <string name="settings_title">설정</string>
+    <string name="settings_language">언어</string>
+    <string name="settings_choose_language">언어 선택</string>
+    <string name="language_system_default">시스템 기본값</string>
+    <string name="settings_non_launchable_subtitle">백그라운드 또는 아이콘이 없는 패키지 포함</string>
+    <string name="settings_about_format">AppScaler v%1$s • Apache-2.0 오픈 소스</string>
+
+    <string name="filter_user">사용자</string>
+    <string name="filter_system">시스템</string>
+    <string name="filter_games">게임</string>
+    <string name="filter_all">전체</string>
+    <string name="filter_modified_count">변경됨 (%1$d)</string>
+    <string name="screen_resolution_badge">화면 %1$d × %2$d</string>
+
+    <string name="priv_warning_title">특권 권한 누락</string>
+    <string name="priv_warning_body">루트나 ADB 없이 앱별 해상도를 변경하려면 AppScaler를 priv-app(ROM, Android Kitchen 또는 Magisk/KernelSU 모듈)으로 설치해야 합니다.</string>
+    <string name="priv_warning_action">진단 보기</string>
+
+    <string name="badge_game">게임</string>
+    <string name="badge_system">시스템</string>
+    <string name="badge_native" formatted="false">기본 (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">일치하는 앱이 없습니다</string>
+    <string name="empty_list_subtitle">카테고리를 변경하거나 검색어를 지워보세요.</string>
+
+    <string name="sheet_scale_title">앱별 해상도 배율</string>
+    <string name="sheet_native_label">기본</string>
+    <string name="sheet_target_label">적용</string>
+    <string name="sheet_gpu_savings_format">GPU 픽셀 -%1$d%% 감소</string>
+    <string name="sheet_native_mode_note">원본 화면 해상도 (다운스케일 없음)</string>
+    <string name="sheet_presets_label">빠른 프리셋</string>
+    <string name="sheet_slider_note" formatted="false">지원되는 AOSP 단계: 30%–90%(5% 단위) 및 100% 기본</string>
+    <string name="btn_reset_native">초기화</string>
+    <string name="btn_cancel">취소</string>
+    <string name="btn_apply">적용</string>
+
+    <string name="launch_dialog_title_applied">해상도 업데이트됨</string>
+    <string name="launch_dialog_title_reset">해상도 복원됨</string>
+    <string name="launch_dialog_body_applied">%1$s 앱이 %2$d%%(%3$d × %4$d)로 조정되어 재시작되었습니다.\n\n지금 %1$s 앱을 바로 열까요?</string>
+    <string name="launch_dialog_body_reset">%1$s 앱이 기본 100%%(%2$d × %3$d)로 복원되어 재시작되었습니다.\n\n지금 %1$s 앱을 바로 열까요?</string>
+    <string name="launch_dialog_body_no_launcher">%1$s 앱이 %2$d%%로 업데이트되고 재시작되었습니다. 이 패키지에는 직접 실행할 수 있는 액티비티가 없습니다.</string>
+    <string name="btn_later">나중에</string>
+    <string name="btn_open_app">앱 열기</string>
+    <string name="btn_ok">확인</string>
+
+    <string name="diag_title">시스템 및 권한 진단</string>
+    <string name="diag_status_ready">준비됨 (priv-app 활성화)</string>
+    <string name="diag_status_missing">필수 priv-app 권한이 없습니다</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / 하드웨어</string>
+    <string name="diag_install_path">APK 경로</string>
+    <string name="diag_priv_flag">priv-app으로 설치됨</string>
+    <string name="diag_permissions_header">권한</string>
+    <string name="diag_yes">허용됨</string>
+    <string name="diag_no">거부됨</string>
+    <string name="diag_true">예</string>
+    <string name="diag_false">아니요</string>
+
+    <string name="reset_all_title">모든 해상도를 초기화할까요?</string>
+    <string name="reset_all_body">변경된 %1$d개의 앱을 100%% 기본 해상도로 되돌리고 강제 종료합니다.</string>
+    <string name="btn_reset_all_confirm">모두 초기화</string>
+
+    <string name="msg_apply_failed">배율 적용 실패: %1$s</string>
+    <string name="msg_reapplied_summary">저장된 설정 %2$d개 중 %1$d개 다시 적용됨</string>
+    <string name="msg_nothing_to_reapply">다시 적용할 저장된 설정이 없습니다</string>
+    <string name="msg_reset_all_done">%1$d개 앱을 기본 해상도로 복원했습니다</string>
+    <string name="msg_launch_failed">%1$s 앱을 열 수 없습니다</string>
+</resources>

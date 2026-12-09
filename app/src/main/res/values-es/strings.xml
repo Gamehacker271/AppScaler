@@ -6,11 +6,19 @@
     <string name="search_apps_hint">Buscar por nombre o paquete…</string>
     <string name="action_search">Buscar</string>
     <string name="action_clear_search">Limpiar búsqueda</string>
-    <string name="action_more_options">Más opciones</string>
+    <string name="action_settings">Configuración</string>
     <string name="menu_diagnostics">Diagnóstico de privilegios</string>
     <string name="menu_reapply_all">Reaplicar configuraciones</string>
     <string name="menu_show_non_launchable">Mostrar apps sin lanzador</string>
     <string name="menu_reset_all">Restablecer todas</string>
+
+    <!-- Settings & Language -->
+    <string name="settings_title">Configuración</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_choose_language">Elegir idioma</string>
+    <string name="language_system_default">Predeterminado del sistema</string>
+    <string name="settings_non_launchable_subtitle">Incluir paquetes en segundo plano o sin icono</string>
+    <string name="settings_about_format">AppScaler v%1$s • Código abierto Apache-2.0</string>
 
     <!-- 4 Filters -->
     <string name="filter_user">Usuario</string>

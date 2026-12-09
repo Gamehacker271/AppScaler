@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <string name="search_apps_hint">依名稱或套件名稱搜尋…</string>
+    <string name="action_search">搜尋</string>
+    <string name="action_clear_search">清除搜尋</string>
+    <string name="action_settings">設定</string>
+    <string name="menu_diagnostics">特權診斷</string>
+    <string name="menu_reapply_all">重新套用已儲存的縮放</string>
+    <string name="menu_show_non_launchable">顯示無啟動圖示的套件</string>
+    <string name="menu_reset_all">重設所有解析度</string>
+
+    <string name="settings_title">設定</string>
+    <string name="settings_language">語言</string>
+    <string name="settings_choose_language">選擇語言</string>
+    <string name="language_system_default">系統預設</string>
+    <string name="settings_non_launchable_subtitle">包含背景或無桌面圖示的套件</string>
+    <string name="settings_about_format">AppScaler v%1$s • Apache-2.0 開源授權</string>
+
+    <string name="filter_user">使用者</string>
+    <string name="filter_system">系統</string>
+    <string name="filter_games">遊戲</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_modified_count">已修改 (%1$d)</string>
+    <string name="screen_resolution_badge">螢幕 %1$d × %2$d</string>
+
+    <string name="priv_warning_title">缺少特權權限</string>
+    <string name="priv_warning_body">AppScaler 需要安裝為 priv-app（ROM、Android Kitchen 或 Magisk/KernelSU 模組），才能在免 Root 與免 ADB 的情況下變更單一應用程式解析度。</string>
+    <string name="priv_warning_action">檢視診斷</string>
+
+    <string name="badge_game">遊戲</string>
+    <string name="badge_system">系統</string>
+    <string name="badge_native" formatted="false">原生 (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">沒有符合篩選的應用程式</string>
+    <string name="empty_list_subtitle">請嘗試切換分類或清除搜尋文字。</string>
+
+    <string name="sheet_scale_title">單一應用程式解析度縮放</string>
+    <string name="sheet_native_label">原生</string>
+    <string name="sheet_target_label">目標</string>
+    <string name="sheet_gpu_savings_format">GPU 像素減少 %1$d%%</string>
+    <string name="sheet_native_mode_note">原始螢幕解析度（不降採樣）</string>
+    <string name="sheet_presets_label">快速預設</string>
+    <string name="sheet_slider_note" formatted="false">支援的 AOSP 級距：30%–90%（每階 5%）與 100% 原生</string>
+    <string name="btn_reset_native">重設</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_apply">套用</string>
+
+    <string name="launch_dialog_title_applied">解析度已更新</string>
+    <string name="launch_dialog_title_reset">解析度已還原</string>
+    <string name="launch_dialog_body_applied">%1$s 已縮放為 %2$d%%（%3$d × %4$d）並重新啟動。\n\n要立即直接開啟 %1$s 嗎？</string>
+    <string name="launch_dialog_body_reset">%1$s 已還原為原生 100%%（%2$d × %3$d）並重新啟動。\n\n要立即直接開啟 %1$s 嗎？</string>
+    <string name="launch_dialog_body_no_launcher">%1$s 已更新為 %2$d%% 並重新啟動。此套件沒有可直接開啟的啟動活動。</string>
+    <string name="btn_later">稍後</string>
+    <string name="btn_open_app">開啟應用程式</string>
+    <string name="btn_ok">確定</string>
+
+    <string name="diag_title">系統與特權診斷</string>
+    <string name="diag_status_ready">就緒（priv-app 已啟用）</string>
+    <string name="diag_status_missing">缺少必要的 priv-app 權限</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / 硬體</string>
+    <string name="diag_install_path">APK 路徑</string>
+    <string name="diag_priv_flag">已安裝為 priv-app</string>
+    <string name="diag_permissions_header">權限</string>
+    <string name="diag_yes">已授予</string>
+    <string name="diag_no">已拒絕</string>
+    <string name="diag_true">是</string>
+    <string name="diag_false">否</string>
+
+    <string name="reset_all_title">重設所有解析度？</string>
+    <string name="reset_all_body">這會將 %1$d 個已修改的應用程式還原回 100%% 原生解析度並強制停止。</string>
+    <string name="btn_reset_all_confirm">全部重設</string>
+
+    <string name="msg_apply_failed">套用縮放失敗：%1$s</string>
+    <string name="msg_reapplied_summary">已重新套用 %1$d / %2$d 個已儲存設定</string>
+    <string name="msg_nothing_to_reapply">沒有已儲存的設定可重新套用</string>
+    <string name="msg_reset_all_done">已將 %1$d 個應用程式還原為原生解析度</string>
+    <string name="msg_launch_failed">無法開啟 %1$s</string>
+</resources>

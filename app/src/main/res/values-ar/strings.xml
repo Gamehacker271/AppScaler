@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <string name="search_apps_hint">البحث بالاسم أو الحزمة…</string>
+    <string name="action_search">بحث</string>
+    <string name="action_clear_search">مسح البحث</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="menu_diagnostics">تشخيص الصلاحيات</string>
+    <string name="menu_reapply_all">إعادة تطبيق المقاييس المحفوظة</string>
+    <string name="menu_show_non_launchable">إظهار الحزم بدون مشغّل</string>
+    <string name="menu_reset_all">إعادة ضبط كل الدقات</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_choose_language">اختر اللغة</string>
+    <string name="language_system_default">افتراضي النظام</string>
+    <string name="settings_non_launchable_subtitle">تضمين حزم الخلفية أو بدون أيقونة</string>
+    <string name="settings_about_format">AppScaler v%1$s • مفتوح المصدر Apache-2.0</string>
+
+    <string name="filter_user">المستخدم</string>
+    <string name="filter_system">النظام</string>
+    <string name="filter_games">الألعاب</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_modified_count">المعدّلة (%1$d)</string>
+    <string name="screen_resolution_badge">الشاشة %1$d × %2$d</string>
+
+    <string name="priv_warning_title">صلاحيات النظام المميزة مفقودة</string>
+    <string name="priv_warning_body">يتطلب AppScaler التثبيت كتطبيق priv-app (عبر ROM أو Android Kitchen أو وحدة Magisk/KernelSU) لتغيير دقة كل تطبيق بدون روت أو ADB.</string>
+    <string name="priv_warning_action">عرض التشخيص</string>
+
+    <string name="badge_game">لعبة</string>
+    <string name="badge_system">نظام</string>
+    <string name="badge_native" formatted="false">أصلية (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">لا توجد تطبيقات مطابقة</string>
+    <string name="empty_list_subtitle">جرّب تغيير الفئة أو مسح نص البحث.</string>
+
+    <string name="sheet_scale_title">مقياس دقة التطبيق</string>
+    <string name="sheet_native_label">الأصلية</string>
+    <string name="sheet_target_label">المستهدفة</string>
+    <string name="sheet_gpu_savings_format">توفير %1$d%% من بكسلات GPU</string>
+    <string name="sheet_native_mode_note">دقة الشاشة الأصلية (بدون تقليص)</string>
+    <string name="sheet_presets_label">إعدادات سريعة</string>
+    <string name="sheet_slider_note" formatted="false">الخطوات المدعومة في AOSP: 30%–90% (بخطوة 5%) و100% أصلية</string>
+    <string name="btn_reset_native">إعادة ضبط</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="btn_apply">تطبيق</string>
+
+    <string name="launch_dialog_title_applied">تم تحديث الدقة</string>
+    <string name="launch_dialog_title_reset">تمت استعادة الدقة</string>
+    <string name="launch_dialog_body_applied">تم ضبط %1$s على %2$d%% (%3$d × %4$d) وإعادة تشغيله.\n\nهل تريد فتح %1$s مباشرة الآن؟</string>
+    <string name="launch_dialog_body_reset">تمت استعادة %1$s إلى الدقة الأصلية 100%% (%2$d × %3$d) وإعادة تشغيله.\n\nهل تريد فتح %1$s مباشرة الآن؟</string>
+    <string name="launch_dialog_body_no_launcher">تم تحديث %1$s إلى %2$d%% وإعادة تشغيله. لا يحتوي هذا التطبيق على نشاط تشغيل مباشر.</string>
+    <string name="btn_later">لاحقاً</string>
+    <string name="btn_open_app">فتح التطبيق</string>
+    <string name="btn_ok">حسناً</string>
+
+    <string name="diag_title">تشخيص النظام والصلاحيات</string>
+    <string name="diag_status_ready">جاهز (priv-app مفعّل)</string>
+    <string name="diag_status_missing">صلاحيات priv-app المطلوبة مفقودة</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">المعالج / العتاد</string>
+    <string name="diag_install_path">مسار APK</string>
+    <string name="diag_priv_flag">مثبّت كـ priv-app</string>
+    <string name="diag_permissions_header">الصلاحيات</string>
+    <string name="diag_yes">ممنوحة</string>
+    <string name="diag_no">مرفوضة</string>
+    <string name="diag_true">نعم</string>
+    <string name="diag_false">لا</string>
+
+    <string name="reset_all_title">إعادة ضبط كل الدقات؟</string>
+    <string name="reset_all_body">سيتم إرجاع %1$d تطبيق معدّل إلى الدقة الأصلية 100%% وإيقافها إجبارياً.</string>
+    <string name="btn_reset_all_confirm">إعادة ضبط الكل</string>
+
+    <string name="msg_apply_failed">فشل تطبيق المقياس: %1$s</string>
+    <string name="msg_reapplied_summary">تمت إعادة تطبيق %1$d من أصل %2$d إعداد محفوظ</string>
+    <string name="msg_nothing_to_reapply">لا توجد إعدادات محفوظة لإعادة تطبيقها</string>
+    <string name="msg_reset_all_done">تمت استعادة %1$d تطبيق إلى الدقة الأصلية</string>
+    <string name="msg_launch_failed">تعذر فتح %1$s</string>
+</resources>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <string name="search_apps_hint">Tìm theo tên hoặc gói…</string>
+    <string name="action_search">Tìm kiếm</string>
+    <string name="action_clear_search">Xóa tìm kiếm</string>
+    <string name="action_settings">Cài đặt</string>
+    <string name="menu_diagnostics">Chẩn đoán đặc quyền</string>
+    <string name="menu_reapply_all">Áp dụng lại tỷ lệ đã lưu</string>
+    <string name="menu_show_non_launchable">Hiện gói không có trình khởi chạy</string>
+    <string name="menu_reset_all">Đặt lại tất cả độ phân giải</string>
+
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_choose_language">Chọn ngôn ngữ</string>
+    <string name="language_system_default">Mặc định hệ thống</string>
+    <string name="settings_non_launchable_subtitle">Bao gồm các gói chạy nền hoặc không có biểu tượng</string>
+    <string name="settings_about_format">AppScaler v%1$s • Mã nguồn mở Apache-2.0</string>
+
+    <string name="filter_user">Người dùng</string>
+    <string name="filter_system">Hệ thống</string>
+    <string name="filter_games">Trò chơi</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_modified_count">Đã sửa (%1$d)</string>
+    <string name="screen_resolution_badge">Màn hình %1$d × %2$d</string>
+
+    <string name="priv_warning_title">Thiếu quyền đặc quyền</string>
+    <string name="priv_warning_body">AppScaler cần được cài đặt dưới dạng priv-app (ROM, Android Kitchen hoặc mô-đun Magisk/KernelSU) để đổi độ phân giải từng ứng dụng mà không cần root hay ADB.</string>
+    <string name="priv_warning_action">Xem chẩn đoán</string>
+
+    <string name="badge_game">Trò chơi</string>
+    <string name="badge_system">Hệ thống</string>
+    <string name="badge_native" formatted="false">Gốc (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">Không có ứng dụng phù hợp</string>
+    <string name="empty_list_subtitle">Hãy thử đổi thẻ danh mục hoặc xóa từ khóa tìm kiếm.</string>
+
+    <string name="sheet_scale_title">Tỷ lệ độ phân giải theo ứng dụng</string>
+    <string name="sheet_native_label">Gốc</string>
+    <string name="sheet_target_label">Mục tiêu</string>
+    <string name="sheet_gpu_savings_format">Giảm %1$d%% điểm ảnh GPU</string>
+    <string name="sheet_native_mode_note">Độ phân giải màn hình gốc (không giảm tỷ lệ)</string>
+    <string name="sheet_presets_label">Mức chọn nhanh</string>
+    <string name="sheet_slider_note" formatted="false">Các mức AOSP hỗ trợ: 30%–90% (mỗi bước 5%) và 100% gốc</string>
+    <string name="btn_reset_native">Đặt lại</string>
+    <string name="btn_cancel">Hủy</string>
+    <string name="btn_apply">Áp dụng</string>
+
+    <string name="launch_dialog_title_applied">Đã cập nhật độ phân giải</string>
+    <string name="launch_dialog_title_reset">Đã khôi phục độ phân giải</string>
+    <string name="launch_dialog_body_applied">%1$s đã được đặt ở mức %2$d%% (%3$d × %4$d) và khởi động lại.\n\nBạn có muốn mở %1$s ngay bây giờ không?</string>
+    <string name="launch_dialog_body_reset">%1$s đã được khôi phục về gốc 100%% (%2$d × %3$d) và khởi động lại.\n\nBạn có muốn mở %1$s ngay bây giờ không?</string>
+    <string name="launch_dialog_body_no_launcher">%1$s đã cập nhật thành %2$d%% và khởi động lại. Gói này không có hoạt động khởi chạy trực tiếp.</string>
+    <string name="btn_later">Để sau</string>
+    <string name="btn_open_app">Mở ứng dụng</string>
+    <string name="btn_ok">OK</string>
+
+    <string name="diag_title">Chẩn đoán hệ thống &amp; đặc quyền</string>
+    <string name="diag_status_ready">Sẵn sàng (priv-app hoạt động)</string>
+    <string name="diag_status_missing">Thiếu quyền priv-app bắt buộc</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / Phần cứng</string>
+    <string name="diag_install_path">Đường dẫn APK</string>
+    <string name="diag_priv_flag">Đã cài làm priv-app</string>
+    <string name="diag_permissions_header">Quyền</string>
+    <string name="diag_yes">Đã cấp</string>
+    <string name="diag_no">Bị từ chối</string>
+    <string name="diag_true">Có</string>
+    <string name="diag_false">Không</string>
+
+    <string name="reset_all_title">Đặt lại tất cả độ phân giải?</string>
+    <string name="reset_all_body">Thao tác này sẽ khôi phục %1$d ứng dụng đã sửa về độ phân giải gốc 100%% và buộc dừng chúng.</string>
+    <string name="btn_reset_all_confirm">Đặt lại tất cả</string>
+
+    <string name="msg_apply_failed">Không thể áp dụng tỷ lệ: %1$s</string>
+    <string name="msg_reapplied_summary">Đã áp dụng lại %1$d trên %2$d cấu hình đã lưu</string>
+    <string name="msg_nothing_to_reapply">Không có cấu hình đã lưu nào để áp dụng lại</string>
+    <string name="msg_reset_all_done">Đã khôi phục %1$d ứng dụng về độ phân giải gốc</string>
+    <string name="msg_launch_failed">Không thể mở %1$s</string>
+</resources>

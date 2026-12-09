@@ -11,10 +11,18 @@ if [ "$API" -lt 31 ]; then
 fi
 
 ui_print "- Detected Android API: $API ($ARCH)"
-ui_print "- Installing privileged APK & permission XMLs..."
+ui_print "- Setting SELinux contexts and permissions..."
 
 set_perm_recursive "$MODPATH" 0 0 0755 0644
-set_perm_recursive "$MODPATH/system/priv-app" 0 0 0755 0644
-set_perm "$MODPATH/system/priv-app/AppScaler/AppScaler.apk" 0 0 0644
+set_perm_recursive "$MODPATH/system" 0 0 0755 0644 u:object_r:system_file:s0
+set_perm "$MODPATH/system/priv-app/AppScaler/AppScaler.apk" 0 0 0644 u:object_r:system_file:s0
+if [ -d "$MODPATH/system/priv-app/AppScaler/lib" ]; then
+  set_perm_recursive "$MODPATH/system/priv-app/AppScaler/lib" 0 0 0755 0755 u:object_r:system_lib_file:s0
+fi
+set_perm "$MODPATH/service.sh" 0 0 0755
+set_perm "$MODPATH/uninstall.sh" 0 0 0755
 
-ui_print "- Done! Reboot your device to activate priv-app permissions."
+ui_print "- Clearing package cache for clean priv-app scan..."
+rm -rf /data/system/package_cache/* 2>/dev/null || true
+
+ui_print "- Done! Reboot your device to activate AppScaler."

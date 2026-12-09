@@ -4,12 +4,12 @@ import android.app.Application
 import android.graphics.drawable.Drawable
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.gamehacra.appscaler.R
 import io.github.gamehacra.appscaler.compat.PrivilegeChecker
 import io.github.gamehacra.appscaler.compat.PrivilegeStatus
 import io.github.gamehacra.appscaler.compat.PrivilegedCompatBridge
 import io.github.gamehacra.appscaler.data.AppFilter
 import io.github.gamehacra.appscaler.data.AppRepository
+import io.github.gamehacra.appscaler.data.LocaleHelper
 import io.github.gamehacra.appscaler.data.ManagedApp
 import io.github.gamehacra.appscaler.data.ScalePreferencesStore
 import io.github.gamehacra.appscaler.domain.AppScaleController
@@ -28,6 +28,14 @@ data class LaunchPromptState(
     val canLaunch: Boolean
 )
 
+sealed interface SnackbarEvent {
+    data class ApplyFailed(val errorMessage: String) : SnackbarEvent
+    data class Reapplied(val succeeded: Int, val total: Int) : SnackbarEvent
+    data object NothingToReapply : SnackbarEvent
+    data class ResetAllDone(val count: Int) : SnackbarEvent
+    data class LaunchFailed(val appLabel: String) : SnackbarEvent
+}
+
 data class AppScalerUiState(
     val isLoading: Boolean = true,
     val isApplying: Boolean = false,
@@ -44,9 +52,12 @@ data class AppScalerUiState(
     val privilegeStatus: PrivilegeStatus,
     val selectedAppForSheet: ManagedApp? = null,
     val launchPrompt: LaunchPromptState? = null,
+    val showSettingsSheet: Boolean = false,
+    val showLanguageDialog: Boolean = false,
+    val selectedLanguageTag: String = "",
     val showDiagnosticsDialog: Boolean = false,
     val showResetAllDialog: Boolean = false,
-    val snackbarMessage: String? = null
+    val snackbarEvent: SnackbarEvent? = null
 )
 
 class AppScalerViewModel(application: Application) : AndroidViewModel(application) {
@@ -58,7 +69,8 @@ class AppScalerViewModel(application: Application) : AndroidViewModel(applicatio
 
     private val _uiState = MutableStateFlow(
         AppScalerUiState(
-            privilegeStatus = PrivilegeChecker.inspect(application)
+            privilegeStatus = PrivilegeChecker.inspect(application),
+            selectedLanguageTag = LocaleHelper.getSelectedLanguageTag(application)
         )
     )
     val uiState: StateFlow<AppScalerUiState> = _uiState.asStateFlow()
@@ -117,6 +129,32 @@ class AppScalerViewModel(application: Application) : AndroidViewModel(applicatio
         _uiState.update { it.copy(launchPrompt = null) }
     }
 
+    fun openSettingsSheet() {
+        _uiState.update { it.copy(showSettingsSheet = true) }
+    }
+
+    fun dismissSettingsSheet() {
+        _uiState.update { it.copy(showSettingsSheet = false) }
+    }
+
+    fun openLanguageDialog() {
+        _uiState.update { it.copy(showLanguageDialog = true) }
+    }
+
+    fun dismissLanguageDialog() {
+        _uiState.update { it.copy(showLanguageDialog = false) }
+    }
+
+    fun setSelectedLanguageTag(tag: String) {
+        _uiState.update {
+            it.copy(
+                selectedLanguageTag = tag,
+                showLanguageDialog = false,
+                showSettingsSheet = false
+            )
+        }
+    }
+
     fun openDiagnostics() {
         _uiState.update {
             it.copy(
@@ -139,11 +177,11 @@ class AppScalerViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun clearSnackbar() {
-        _uiState.update { it.copy(snackbarMessage = null) }
+        _uiState.update { it.copy(snackbarEvent = null) }
     }
 
-    fun showSnackbar(message: String) {
-        _uiState.update { it.copy(snackbarMessage = message) }
+    fun emitLaunchFailed(appLabel: String) {
+        _uiState.update { it.copy(snackbarEvent = SnackbarEvent.LaunchFailed(appLabel)) }
     }
 
     fun applyScale(app: ManagedApp, scalePercent: Int) {
@@ -178,12 +216,11 @@ class AppScalerViewModel(application: Application) : AndroidViewModel(applicatio
                 }
 
                 is ApplyResult.Failure -> {
-                    val msg = getApplication<Application>().getString(
-                        R.string.msg_apply_failed,
-                        result.errorMessage
-                    )
                     _uiState.update {
-                        it.copy(isApplying = false, snackbarMessage = msg)
+                        it.copy(
+                            isApplying = false,
+                            snackbarEvent = SnackbarEvent.ApplyFailed(result.errorMessage)
+                        )
                     }
                 }
             }
@@ -194,13 +231,12 @@ class AppScalerViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             _uiState.update { it.copy(isApplying = true) }
             val summary = controller.reapplyAllSaved()
-            val ctx = getApplication<Application>()
-            val msg = if (summary.total == 0) {
-                ctx.getString(R.string.msg_nothing_to_reapply)
+            val event = if (summary.total == 0) {
+                SnackbarEvent.NothingToReapply
             } else {
-                ctx.getString(R.string.msg_reapplied_summary, summary.succeeded, summary.total)
+                SnackbarEvent.Reapplied(summary.succeeded, summary.total)
             }
-            _uiState.update { it.copy(isApplying = false, snackbarMessage = msg) }
+            _uiState.update { it.copy(isApplying = false, snackbarEvent = event) }
             refresh()
         }
     }
@@ -209,11 +245,12 @@ class AppScalerViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             _uiState.update { it.copy(isApplying = true, showResetAllDialog = false) }
             val summary = controller.resetAll()
-            val msg = getApplication<Application>().getString(
-                R.string.msg_reset_all_done,
-                summary.succeeded
-            )
-            _uiState.update { it.copy(isApplying = false, snackbarMessage = msg) }
+            _uiState.update {
+                it.copy(
+                    isApplying = false,
+                    snackbarEvent = SnackbarEvent.ResetAllDone(summary.succeeded)
+                )
+            }
             refresh()
         }
     }

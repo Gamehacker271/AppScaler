@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <string name="search_apps_hint">Rechercher par nom ou paquet…</string>
+    <string name="action_search">Rechercher</string>
+    <string name="action_clear_search">Effacer la recherche</string>
+    <string name="action_settings">Paramètres</string>
+    <string name="menu_diagnostics">Diagnostic des privilèges</string>
+    <string name="menu_reapply_all">Réappliquer les échelles enregistrées</string>
+    <string name="menu_show_non_launchable">Afficher les paquets sans lanceur</string>
+    <string name="menu_reset_all">Réinitialiser toutes les résolutions</string>
+
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_choose_language">Choisir la langue</string>
+    <string name="language_system_default">Par défaut du système</string>
+    <string name="settings_non_launchable_subtitle">Inclure les paquets en arrière-plan ou sans icône</string>
+    <string name="settings_about_format">AppScaler v%1$s • Open Source Apache-2.0</string>
+
+    <string name="filter_user">Utilisateur</string>
+    <string name="filter_system">Système</string>
+    <string name="filter_games">Jeux</string>
+    <string name="filter_all">Toutes</string>
+    <string name="filter_modified_count">Modifiées (%1$d)</string>
+    <string name="screen_resolution_badge">Écran %1$d × %2$d</string>
+
+    <string name="priv_warning_title">Autorisations privilégiées manquantes</string>
+    <string name="priv_warning_body">AppScaler doit être installé en tant que priv-app (ROM, Android Kitchen ou module Magisk/KernelSU) pour changer la résolution par application sans root ni ADB.</string>
+    <string name="priv_warning_action">Voir le diagnostic</string>
+
+    <string name="badge_game">Jeu</string>
+    <string name="badge_system">Système</string>
+    <string name="badge_native" formatted="false">Native (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">Aucune application correspondante</string>
+    <string name="empty_list_subtitle">Essayez de changer de catégorie ou d\'effacer la recherche.</string>
+
+    <string name="sheet_scale_title">Échelle de résolution par application</string>
+    <string name="sheet_native_label">Native</string>
+    <string name="sheet_target_label">Cible</string>
+    <string name="sheet_gpu_savings_format">-%1$d%% pixels GPU</string>
+    <string name="sheet_native_mode_note">Résolution d\'écran d\'origine (sans mise à l\'échelle)</string>
+    <string name="sheet_presets_label">Préréglages rapides</string>
+    <string name="sheet_slider_note" formatted="false">Paliers AOSP pris en charge : 30%–90% (pas de 5%) et 100% natif</string>
+    <string name="btn_reset_native">Réinitialiser</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="btn_apply">Appliquer</string>
+
+    <string name="launch_dialog_title_applied">Résolution mise à jour</string>
+    <string name="launch_dialog_title_reset">Résolution restaurée</string>
+    <string name="launch_dialog_body_applied">%1$s a été mis à l\'échelle à %2$d%% (%3$d × %4$d) et redémarré.\n\nVoulez-vous ouvrir %1$s directement maintenant ?</string>
+    <string name="launch_dialog_body_reset">%1$s a été restauré à la résolution native 100%% (%2$d × %3$d) et redémarré.\n\nVoulez-vous ouvrir %1$s directement maintenant ?</string>
+    <string name="launch_dialog_body_no_launcher">%1$s a été mis à jour à %2$d%% et redémarré. Ce paquet n\'a pas d\'activité de lancement directe.</string>
+    <string name="btn_later">Plus tard</string>
+    <string name="btn_open_app">Ouvrir l\'app</string>
+    <string name="btn_ok">OK</string>
+
+    <string name="diag_title">Diagnostic système et privilèges</string>
+    <string name="diag_status_ready">Prêt (priv-app active)</string>
+    <string name="diag_status_missing">Autorisations priv-app requises manquantes</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / Matériel</string>
+    <string name="diag_install_path">Chemin de l\'APK</string>
+    <string name="diag_priv_flag">Installée en priv-app</string>
+    <string name="diag_permissions_header">Autorisations</string>
+    <string name="diag_yes">Accordée</string>
+    <string name="diag_no">Refusée</string>
+    <string name="diag_true">Oui</string>
+    <string name="diag_false">Non</string>
+
+    <string name="reset_all_title">Réinitialiser toutes les résolutions ?</string>
+    <string name="reset_all_body">Cela restaurera %1$d application(s) modifiée(s) à la résolution native 100%% et les arrêtera.</string>
+    <string name="btn_reset_all_confirm">Tout réinitialiser</string>
+
+    <string name="msg_apply_failed">Échec de l\'application : %1$s</string>
+    <string name="msg_reapplied_summary">%1$d sur %2$d configurations enregistrées réappliquées</string>
+    <string name="msg_nothing_to_reapply">Aucune configuration enregistrée à réappliquer</string>
+    <string name="msg_reset_all_done">%1$d application(s) restaurée(s) en résolution native</string>
+    <string name="msg_launch_failed">Impossible d\'ouvrir %1$s</string>
+</resources>

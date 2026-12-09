@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <string name="search_apps_hint">Ad veya paket adına göre ara…</string>
+    <string name="action_search">Ara</string>
+    <string name="action_clear_search">Aramayı temizle</string>
+    <string name="action_settings">Ayarlar</string>
+    <string name="menu_diagnostics">Yetki tanılama</string>
+    <string name="menu_reapply_all">Kayıtlı ölçekleri yeniden uygula</string>
+    <string name="menu_show_non_launchable">Başlatıcısı olmayan paketleri göster</string>
+    <string name="menu_reset_all">Tüm çözünürlükleri sıfırla</string>
+
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_choose_language">Dil seçin</string>
+    <string name="language_system_default">Sistem varsayılanı</string>
+    <string name="settings_non_launchable_subtitle">Arka plan veya simgesiz paketleri dahil et</string>
+    <string name="settings_about_format">AppScaler v%1$s • Apache-2.0 Açık Kaynak</string>
+
+    <string name="filter_user">Kullanıcı</string>
+    <string name="filter_system">Sistem</string>
+    <string name="filter_games">Oyunlar</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_modified_count">Değiştirilen (%1$d)</string>
+    <string name="screen_resolution_badge">Ekran %1$d × %2$d</string>
+
+    <string name="priv_warning_title">Ayrıcalıklı izinler eksik</string>
+    <string name="priv_warning_body">AppScaler, root veya ADB olmadan uygulama bazlı çözünürlük ölçeklendirmesi için priv-app kurulumu (ROM, Android Kitchen veya Magisk/KernelSU modülü) gerektirir.</string>
+    <string name="priv_warning_action">Tanılamayı görüntüle</string>
+
+    <string name="badge_game">Oyun</string>
+    <string name="badge_system">Sistem</string>
+    <string name="badge_native" formatted="false">Doğal (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">Bu filtreye uyan uygulama yok</string>
+    <string name="empty_list_subtitle">Kategori sekmesini değiştirmeyi veya aramayı temizlemeyi deneyin.</string>
+
+    <string name="sheet_scale_title">Uygulama çözünürlük ölçeği</string>
+    <string name="sheet_native_label">Doğal</string>
+    <string name="sheet_target_label">Hedef</string>
+    <string name="sheet_gpu_savings_format">-%1$d%% GPU pikseli</string>
+    <string name="sheet_native_mode_note">Orijinal ekran çözünürlüğü (ölçekleme yok)</string>
+    <string name="sheet_presets_label">Hızlı ayarlar</string>
+    <string name="sheet_slider_note" formatted="false">Desteklenen AOSP adımları: 30%–90% (%5 aralık) ve 100% doğal</string>
+    <string name="btn_reset_native">Sıfırla</string>
+    <string name="btn_cancel">İptal</string>
+    <string name="btn_apply">Uygula</string>
+
+    <string name="launch_dialog_title_applied">Çözünürlük güncellendi</string>
+    <string name="launch_dialog_title_reset">Çözünürlük geri yüklendi</string>
+    <string name="launch_dialog_body_applied">%1$s, %2$d%% (%3$d × %4$d) olarak ölçeklendi ve yeniden başlatıldı.\n\n%1$s uygulamasını şimdi açmak ister misiniz?</string>
+    <string name="launch_dialog_body_reset">%1$s doğal 100%% (%2$d × %3$d) çözünürlüğe döndürüldü ve yeniden başlatıldı.\n\n%1$s uygulamasını şimdi açmak ister misiniz?</string>
+    <string name="launch_dialog_body_no_launcher">%1$s, %2$d%% olarak güncellendi ve yeniden başlatıldı. Bu paketin doğrudan açılabilecek bir başlatıcısı yok.</string>
+    <string name="btn_later">Daha sonra</string>
+    <string name="btn_open_app">Uygulamayı aç</string>
+    <string name="btn_ok">Tamam</string>
+
+    <string name="diag_title">Sistem ve yetki tanılaması</string>
+    <string name="diag_status_ready">Hazır (priv-app etkin)</string>
+    <string name="diag_status_missing">Gerekli priv-app izinleri eksik</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / Donanım</string>
+    <string name="diag_install_path">APK yolu</string>
+    <string name="diag_priv_flag">priv-app olarak kurulu</string>
+    <string name="diag_permissions_header">İzinler</string>
+    <string name="diag_yes">Verildi</string>
+    <string name="diag_no">Reddedildi</string>
+    <string name="diag_true">Evet</string>
+    <string name="diag_false">Hayır</string>
+
+    <string name="reset_all_title">Tüm çözünürlükler sıfırlansın mı?</string>
+    <string name="reset_all_body">Bu işlem değiştirilmiş %1$d uygulamayı 100%% doğal çözünürlüğe döndürecek ve durduracaktır.</string>
+    <string name="btn_reset_all_confirm">Tümünü sıfırla</string>
+
+    <string name="msg_apply_failed">Ölçek uygulanamadı: %1$s</string>
+    <string name="msg_reapplied_summary">Kayıtlı %2$d yapılandırmadan %1$d tanesi yeniden uygulandı</string>
+    <string name="msg_nothing_to_reapply">Yeniden uygulanacak kayıtlı ayar yok</string>
+    <string name="msg_reset_all_done">%1$d uygulama doğal çözünürlüğe döndürüldü</string>
+    <string name="msg_launch_failed">%1$s açılamadı</string>
+</resources>

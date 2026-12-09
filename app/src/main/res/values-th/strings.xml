@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <string name="search_apps_hint">ค้นหาตามชื่อหรือแพ็กเกจ…</string>
+    <string name="action_search">ค้นหา</string>
+    <string name="action_clear_search">ล้างการค้นหา</string>
+    <string name="action_settings">การตั้งค่า</string>
+    <string name="menu_diagnostics">การวินิจฉัยสิทธิ์พิเศษ</string>
+    <string name="menu_reapply_all">ใช้สัดส่วนที่บันทึกไว้ซ้ำ</string>
+    <string name="menu_show_non_launchable">แสดงแพ็กเกจที่ไม่มีตัวเปิดแอป</string>
+    <string name="menu_reset_all">รีเซ็ตความละเอียดทั้งหมด</string>
+
+    <string name="settings_title">การตั้งค่า</string>
+    <string name="settings_language">ภาษา</string>
+    <string name="settings_choose_language">เลือกภาษา</string>
+    <string name="language_system_default">ค่าเริ่มต้นของระบบ</string>
+    <string name="settings_non_launchable_subtitle">รวมแพ็กเกจพื้นหลังหรือที่ไม่มีไอคอน</string>
+    <string name="settings_about_format">AppScaler v%1$s • โอเพนซอร์ส Apache-2.0</string>
+
+    <string name="filter_user">ผู้ใช้</string>
+    <string name="filter_system">ระบบ</string>
+    <string name="filter_games">เกม</string>
+    <string name="filter_all">ทั้งหมด</string>
+    <string name="filter_modified_count">ที่แก้ไข (%1$d)</string>
+    <string name="screen_resolution_badge">หน้าจอ %1$d × %2$d</string>
+
+    <string name="priv_warning_title">ไม่มีสิทธิ์พิเศษที่จำเป็น</string>
+    <string name="priv_warning_body">AppScaler ต้องติดตั้งเป็น priv-app (ROM, Android Kitchen หรือโมดูล Magisk/KernelSU) เพื่อปรับความละเอียดต่อแอปโดยไม่ต้องใช้ root หรือ ADB</string>
+    <string name="priv_warning_action">ดูการวินิจฉัย</string>
+
+    <string name="badge_game">เกม</string>
+    <string name="badge_system">ระบบ</string>
+    <string name="badge_native" formatted="false">ดั้งเดิม (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">ไม่มีแอปที่ตรงกับตัวกรอง</string>
+    <string name="empty_list_subtitle">ลองเปลี่ยนหมวดหมู่หรือล้างคำค้นหา</string>
+
+    <string name="sheet_scale_title">สัดส่วนความละเอียดต่อแอป</string>
+    <string name="sheet_native_label">ดั้งเดิม</string>
+    <string name="sheet_target_label">เป้าหมาย</string>
+    <string name="sheet_gpu_savings_format">ลดพิกเซล GPU -%1$d%%</string>
+    <string name="sheet_native_mode_note">ความละเอียดหน้าจอดั้งเดิม (ไม่ลดสเกล)</string>
+    <string name="sheet_presets_label">ค่าที่ตั้งไว้ด่วน</string>
+    <string name="sheet_slider_note" formatted="false">ระดับที่รองรับใน AOSP: 30%–90% (ทีละ 5%) และ 100% ดั้งเดิม</string>
+    <string name="btn_reset_native">รีเซ็ต</string>
+    <string name="btn_cancel">ยกเลิก</string>
+    <string name="btn_apply">นำไปใช้</string>
+
+    <string name="launch_dialog_title_applied">อัปเดตความละเอียดแล้ว</string>
+    <string name="launch_dialog_title_reset">กู้คืนความละเอียดแล้ว</string>
+    <string name="launch_dialog_body_applied">ปรับขนาด %1$s เป็น %2$d%% (%3$d × %4$d) และรีสตาร์ทแล้ว\n\nคุณต้องการเปิด %1$s โดยตรงตอนนี้หรือไม่?</string>
+    <string name="launch_dialog_body_reset">กู้คืน %1$s เป็น 100%% ดั้งเดิม (%2$d × %3$d) และรีสตาร์ทแล้ว\n\nคุณต้องการเปิด %1$s โดยตรงตอนนี้หรือไม่?</string>
+    <string name="launch_dialog_body_no_launcher">อัปเดต %1$s เป็น %2$d%% และรีสตาร์ทแล้ว แพ็กเกจนี้ไม่มีหน้าเปิดแอปโดยตรง</string>
+    <string name="btn_later">ภายหลัง</string>
+    <string name="btn_open_app">เปิดแอป</string>
+    <string name="btn_ok">ตกลง</string>
+
+    <string name="diag_title">การวินิจฉัยระบบและสิทธิ์พิเศษ</string>
+    <string name="diag_status_ready">พร้อมใช้งาน (priv-app ทำงานอยู่)</string>
+    <string name="diag_status_missing">ขาดสิทธิ์ priv-app ที่จำเป็น</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / ฮาร์ดแวร์</string>
+    <string name="diag_install_path">เส้นทาง APK</string>
+    <string name="diag_priv_flag">ติดตั้งเป็น priv-app</string>
+    <string name="diag_permissions_header">สิทธิ์</string>
+    <string name="diag_yes">อนุญาตแล้ว</string>
+    <string name="diag_no">ถูกปฏิเสธ</string>
+    <string name="diag_true">ใช่</string>
+    <string name="diag_false">ไม่</string>
+
+    <string name="reset_all_title">รีเซ็ตความละเอียดทั้งหมดหรือไม่?</string>
+    <string name="reset_all_body">การดำเนินการนี้จะคืนค่าแอปที่แก้ไข %1$d แอปกลับเป็นความละเอียดดั้งเดิม 100%% และบังคับหยุดแอปเหล่านั้น</string>
+    <string name="btn_reset_all_confirm">รีเซ็ตทั้งหมด</string>
+
+    <string name="msg_apply_failed">ไม่สามารถปรับสัดส่วนได้: %1$s</string>
+    <string name="msg_reapplied_summary">ใช้การตั้งค่าที่บันทึกไว้ซ้ำ %1$d จาก %2$d รายการ</string>
+    <string name="msg_nothing_to_reapply">ไม่มีการตั้งค่าที่บันทึกไว้</string>
+    <string name="msg_reset_all_done">คืนค่า %1$d แอปเป็นความละเอียดดั้งเดิมแล้ว</string>
+    <string name="msg_launch_failed">ไม่สามารถเปิด %1$s ได้</string>
+</resources>
