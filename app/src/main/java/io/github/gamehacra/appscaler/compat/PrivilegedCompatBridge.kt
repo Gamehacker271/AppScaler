@@ -16,6 +16,9 @@ import android.util.Log
  */
 class PrivilegedCompatBridge(private val context: Context) {
 
+    @Volatile
+    private var cachedOverridableIds: Set<Long>? = null
+
     fun applyDownscale(
         packageName: String,
         scalePercent: Int,
@@ -89,17 +92,25 @@ class PrivilegedCompatBridge(private val context: Context) {
             ?: return Result.failure(IllegalArgumentException("Unsupported scale: $scalePercent%"))
 
         return runCatching {
+            val overridableIds = resolveOverridableChangeIds()
             val overrides = HashMap<Long, Any>(DownscaleChangeIds.ALL_MANAGED_CHANGE_IDS.size + 1)
             overrides[DownscaleChangeIds.DOWNSCALED] = buildPackageOverride(enabled = true)
-            overrides[DownscaleChangeIds.DOWNSCALED_INVERSE] = buildPackageOverride(enabled = false)
+
+            // Only include DOWNSCALED_INVERSE if the device's PlatformCompat actually
+            // defines it as @Overridable (Android 14+; absent on Android 12-13).
+            if (overridableIds != null && DownscaleChangeIds.DOWNSCALED_INVERSE in overridableIds) {
+                overrides[DownscaleChangeIds.DOWNSCALED_INVERSE] = buildPackageOverride(enabled = false)
+            }
 
             // Explicitly disable all other DOWNSCALE_XX IDs because AOSP CompatModePackages
             // picks the highest enabled percentage if more than one is active.
             for ((percent, changeId) in DownscaleChangeIds.SCALE_PERCENT_TO_CHANGE_ID) {
-                overrides[changeId] = buildPackageOverride(enabled = (percent == scalePercent))
+                if (overridableIds == null || changeId in overridableIds) {
+                    overrides[changeId] = buildPackageOverride(enabled = (percent == scalePercent))
+                }
             }
 
-            // Ensure targetChangeId is set even if map iteration changes
+            // Ensure targetChangeId is always set
             overrides[targetChangeId] = buildPackageOverride(enabled = true)
 
             invokePutOverrides(packageName, overrides)
@@ -109,6 +120,19 @@ class PrivilegedCompatBridge(private val context: Context) {
     }
 
     private fun clearPlatformCompatDownscale(packageName: String): Result<Unit> {
+        val overridableIds = resolveOverridableChangeIds()
+        val idsToClear: Set<Long> = overridableIds
+            ?.let { ids ->
+                buildSet {
+                    DownscaleChangeIds.ALL_MANAGED_CHANGE_IDS.forEach { if (it in ids) add(it) }
+                    if (DownscaleChangeIds.DOWNSCALED_INVERSE in ids) {
+                        add(DownscaleChangeIds.DOWNSCALED_INVERSE)
+                    }
+                }
+            }
+            ?.takeIf { it.isNotEmpty() }
+            ?: DownscaleChangeIds.ALL_MANAGED_CHANGE_IDS
+
         val removeResult = runCatching {
             val compatChangesClass = Class.forName("android.app.compat.CompatChanges")
             val removeMethod = compatChangesClass.getMethod(
@@ -116,21 +140,54 @@ class PrivilegedCompatBridge(private val context: Context) {
                 String::class.java,
                 Set::class.java
             )
-            removeMethod.invoke(null, packageName, DownscaleChangeIds.ALL_MANAGED_CHANGE_IDS)
+            removeMethod.invoke(null, packageName, idsToClear)
             Unit
         }
         if (removeResult.isSuccess) return removeResult
 
-        // Fallback: explicitly disable DOWNSCALED + all DOWNSCALE_XX via IPlatformCompat
+        // Fallback: explicitly disable managed overridable IDs via IPlatformCompat
         return runCatching {
-            val overrides = HashMap<Long, Any>(DownscaleChangeIds.ALL_MANAGED_CHANGE_IDS.size)
-            for (changeId in DownscaleChangeIds.ALL_MANAGED_CHANGE_IDS) {
+            val overrides = HashMap<Long, Any>(idsToClear.size)
+            for (changeId in idsToClear) {
                 overrides[changeId] = buildPackageOverride(enabled = false)
             }
             invokePutOverrides(packageName, overrides)
         }.onFailure { err ->
             Log.e(TAG, "Failed to clear PlatformCompat overrides for $packageName", err)
         }
+    }
+
+    private fun resolveOverridableChangeIds(): Set<Long>? {
+        cachedOverridableIds?.let { return it }
+
+        return runCatching {
+            val platformCompat = resolveIPlatformCompat()
+            val listMethod = platformCompat.javaClass.getMethod("listAllChanges")
+            val changes = listMethod.invoke(platformCompat) as? Array<*> ?: return@runCatching null
+            if (changes.isEmpty()) return@runCatching null
+
+            val infoClass = Class.forName("com.android.internal.compat.CompatibilityChangeInfo")
+            val getIdMethod = infoClass.getMethod("getId")
+            val isOverridableMethod = infoClass.getMethod("isOverridable")
+
+            val result = HashSet<Long>(changes.size)
+            for (entry in changes) {
+                if (entry == null) continue
+                val overridable = isOverridableMethod.invoke(entry) as? Boolean ?: false
+                if (overridable) {
+                    val id = getIdMethod.invoke(entry) as? Long ?: continue
+                    result.add(id)
+                }
+            }
+            if (result.isNotEmpty()) {
+                cachedOverridableIds = result
+                result
+            } else {
+                null
+            }
+        }.onFailure { err ->
+            Log.d(TAG, "Could not query PlatformCompat.listAllChanges(): ${err.message}")
+        }.getOrNull()
     }
 
     private fun invokePutOverrides(packageName: String, overrides: Map<Long, Any>) {

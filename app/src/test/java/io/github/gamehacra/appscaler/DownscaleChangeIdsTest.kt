@@ -18,6 +18,7 @@ class DownscaleChangeIdsTest {
         val ids = DownscaleChangeIds.SCALE_PERCENT_TO_CHANGE_ID.values
         assertEquals(expectedPercents.size, ids.toSet().size)
         assertFalse(ids.contains(DownscaleChangeIds.DOWNSCALED))
+        assertFalse(DownscaleChangeIds.ALL_MANAGED_CHANGE_IDS.contains(DownscaleChangeIds.DOWNSCALED_INVERSE))
     }
 
     @Test
