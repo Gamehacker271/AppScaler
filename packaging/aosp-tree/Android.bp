@@ -1,0 +1,36 @@
+// Copyright 2026 gamehacra / AppScaler contributors
+// SPDX-License-Identifier: Apache-2.0
+
+android_app_import {
+    name: "AppScaler",
+    apk: "AppScaler.apk",
+    presigned: true,
+    privileged: true,
+    // Uncomment to install under /product/priv-app instead of /system/priv-app:
+    // product_specific: true,
+    // Or install under /system_ext/priv-app:
+    // system_ext_specific: true,
+    required: [
+        "privapp-permissions-io.github.gamehacra.appscaler.xml",
+        "hiddenapi-package-whitelist-io.github.gamehacra.appscaler.xml",
+    ],
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-io.github.gamehacra.appscaler.xml",
+    src: "etc/permissions/privapp-permissions-io.github.gamehacra.appscaler.xml",
+    sub_dir: "permissions",
+    // Must match the partition of AppScaler (uncomment if product_specific: true):
+    // product_specific: true,
+}
+
+prebuilt_etc {
+    name: "hiddenapi-package-whitelist-io.github.gamehacra.appscaler.xml",
+    src: "etc/sysconfig/hiddenapi-package-whitelist-io.github.gamehacra.appscaler.xml",
+    sub_dir: "sysconfig",
+    // Must match the partition of AppScaler (uncomment if product_specific: true):
+    // product_specific: true,
+}

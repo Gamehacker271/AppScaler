@@ -1,0 +1,6 @@
+id=appscaler
+name=AppScaler (Per-App Resolution Changer)
+version=v1.0.0
+versionCode=1
+author=gamehacra
+description=Privileged Material 3 app (priv-app) to downscale per-app resolution on Android 12-17 without global DPI/screen changes, ADB, or Xposed.

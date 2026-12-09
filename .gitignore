@@ -1,0 +1,13 @@
+Reference/
+.gradle/
+build/
+app/build/
+dist/
+local.properties
+.idea/
+*.iml
+*.jks
+*.keystore
+*.hprof
+.DS_Store
+Thumbs.db

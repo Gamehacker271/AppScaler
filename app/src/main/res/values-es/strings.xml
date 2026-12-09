@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <!-- Top bar & search -->
+    <string name="search_apps_hint">Buscar por nombre o paquete…</string>
+    <string name="action_search">Buscar</string>
+    <string name="action_clear_search">Limpiar búsqueda</string>
+    <string name="action_more_options">Más opciones</string>
+    <string name="menu_diagnostics">Diagnóstico de privilegios</string>
+    <string name="menu_reapply_all">Reaplicar configuraciones</string>
+    <string name="menu_show_non_launchable">Mostrar apps sin lanzador</string>
+    <string name="menu_reset_all">Restablecer todas</string>
+
+    <!-- 4 Filters -->
+    <string name="filter_user">Usuario</string>
+    <string name="filter_system">Sistema</string>
+    <string name="filter_games">Juegos</string>
+    <string name="filter_all">Todas</string>
+    <string name="filter_modified_count">Modificadas (%1$d)</string>
+    <string name="screen_resolution_badge">Pantalla %1$d × %2$d</string>
+
+    <!-- Privilege warning banner -->
+    <string name="priv_warning_title">Faltan permisos privilegiados</string>
+    <string name="priv_warning_body">AppScaler debe instalarse como priv-app (ROM, Android Kitchen o módulo Magisk/KernelSU) para cambiar la resolución por app sin root ni ADB.</string>
+    <string name="priv_warning_action">Ver diagnóstico</string>
+
+    <!-- App list items -->
+    <string name="badge_game">Juego</string>
+    <string name="badge_system">Sistema</string>
+    <string name="badge_native">Nativa (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">No hay apps en este filtro</string>
+    <string name="empty_list_subtitle">Prueba cambiar la categoría o limpiar el texto de búsqueda.</string>
+
+    <!-- Scale picker bottom sheet -->
+    <string name="sheet_scale_title">Escala de resolución por app</string>
+    <string name="sheet_native_label">Nativa</string>
+    <string name="sheet_target_label">Objetivo</string>
+    <string name="sheet_gpu_savings_format">-%1$d%% píxeles en GPU</string>
+    <string name="sheet_native_mode_note">Resolución original de pantalla (sin escalado)</string>
+    <string name="sheet_presets_label">Ajustes rápidos</string>
+    <string name="sheet_slider_note">Pasos AOSP compatibles: 30%–90% (de 5% en 5%) y 100% nativa</string>
+    <string name="btn_reset_native">Restablecer</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_apply">Aplicar</string>
+
+    <!-- Launch prompt dialog after Apply -->
+    <string name="launch_dialog_title_applied">Resolución actualizada</string>
+    <string name="launch_dialog_title_reset">Resolución restaurada</string>
+    <string name="launch_dialog_body_applied">%1$s se ajustó al %2$d%% (%3$d × %4$d) y se reinició.\n\n¿Deseas abrir %1$s directamente ahora?</string>
+    <string name="launch_dialog_body_reset">%1$s volvió a su resolución nativa del 100%% (%2$d × %3$d) y se reinició.\n\n¿Deseas abrir %1$s directamente ahora?</string>
+    <string name="launch_dialog_body_no_launcher">%1$s se actualizó al %2$d%% y se reinició. Este paquete no tiene actividad lanzable para abrirlo directamente.</string>
+    <string name="btn_later">Más tarde</string>
+    <string name="btn_open_app">Abrir app</string>
+    <string name="btn_ok">Aceptar</string>
+
+    <!-- Diagnostics dialog -->
+    <string name="diag_title">Diagnóstico del sistema y privilegios</string>
+    <string name="diag_status_ready">Listo (priv-app activa)</string>
+    <string name="diag_status_missing">Faltan permisos de priv-app</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / Hardware</string>
+    <string name="diag_install_path">Ruta del APK</string>
+    <string name="diag_priv_flag">Instalada como priv-app</string>
+    <string name="diag_permissions_header">Permisos</string>
+    <string name="diag_yes">Concedido</string>
+    <string name="diag_no">Denegado</string>
+    <string name="diag_true">Sí</string>
+    <string name="diag_false">No</string>
+
+    <!-- Reset all dialog -->
+    <string name="reset_all_title">¿Restablecer todas las resoluciones?</string>
+    <string name="reset_all_body">Se restaurarán %1$d app(s) modificada(s) a su resolución nativa (100%%) y se reiniciarán.</string>
+    <string name="btn_reset_all_confirm">Restablecer todo</string>
+
+    <!-- Feedback snackbars -->
+    <string name="msg_apply_failed">Error al aplicar la escala: %1$s</string>
+    <string name="msg_reapplied_summary">Se reaplicaron %1$d de %2$d configuraciones guardadas</string>
+    <string name="msg_nothing_to_reapply">No hay configuraciones guardadas para reaplicar</string>
+    <string name="msg_reset_all_done">Se restauraron %1$d app(s) a resolución nativa</string>
+    <string name="msg_launch_failed">No se pudo abrir %1$s</string>
+</resources>

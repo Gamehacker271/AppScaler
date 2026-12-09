@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppScaler</string>
+
+    <!-- Top bar & search -->
+    <string name="search_apps_hint">Search by name or package…</string>
+    <string name="action_search">Search</string>
+    <string name="action_clear_search">Clear search</string>
+    <string name="action_more_options">More options</string>
+    <string name="menu_diagnostics">Privilege diagnostics</string>
+    <string name="menu_reapply_all">Re-apply saved scales</string>
+    <string name="menu_show_non_launchable">Show non-launchable packages</string>
+    <string name="menu_reset_all">Reset all resolutions</string>
+
+    <!-- 4 Filters -->
+    <string name="filter_user">User</string>
+    <string name="filter_system">System</string>
+    <string name="filter_games">Games</string>
+    <string name="filter_all">All</string>
+    <string name="filter_modified_count">Modified (%1$d)</string>
+    <string name="screen_resolution_badge">Screen %1$d × %2$d</string>
+
+    <!-- Privilege warning banner -->
+    <string name="priv_warning_title">Privileged permissions missing</string>
+    <string name="priv_warning_body">AppScaler requires priv-app installation (ROM, Android Kitchen, or Magisk/KernelSU module) to apply per-app resolution scaling without root or ADB.</string>
+    <string name="priv_warning_action">View diagnostics</string>
+
+    <!-- App list items -->
+    <string name="badge_game">Game</string>
+    <string name="badge_system">System</string>
+    <string name="badge_native">Native (100%)</string>
+    <string name="scale_percent_format">%1$d%%</string>
+    <string name="resolution_dims_format">%1$d × %2$d</string>
+    <string name="empty_list_title">No apps match this filter</string>
+    <string name="empty_list_subtitle">Try changing the category tab or clearing your search query.</string>
+
+    <!-- Scale picker bottom sheet -->
+    <string name="sheet_scale_title">Per-app resolution scale</string>
+    <string name="sheet_native_label">Native</string>
+    <string name="sheet_target_label">Target</string>
+    <string name="sheet_gpu_savings_format">-%1$d%% GPU pixels</string>
+    <string name="sheet_native_mode_note">Original screen resolution (no downscaling)</string>
+    <string name="sheet_presets_label">Quick presets</string>
+    <string name="sheet_slider_note">Supported AOSP steps: 30%–90% (5% steps) and 100% native</string>
+    <string name="btn_reset_native">Reset</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_apply">Apply</string>
+
+    <!-- Launch prompt dialog after Apply -->
+    <string name="launch_dialog_title_applied">Resolution updated</string>
+    <string name="launch_dialog_title_reset">Resolution restored</string>
+    <string name="launch_dialog_body_applied">%1$s was scaled to %2$d%% (%3$d × %4$d) and restarted.\n\nDo you want to open %1$s directly now?</string>
+    <string name="launch_dialog_body_reset">%1$s was restored to native 100%% (%2$d × %3$d) and restarted.\n\nDo you want to open %1$s directly now?</string>
+    <string name="launch_dialog_body_no_launcher">%1$s was updated to %2$d%% and restarted. This package has no launcher activity to open directly.</string>
+    <string name="btn_later">Later</string>
+    <string name="btn_open_app">Open app</string>
+    <string name="btn_ok">OK</string>
+
+    <!-- Diagnostics dialog -->
+    <string name="diag_title">System &amp; privilege diagnostics</string>
+    <string name="diag_status_ready">Ready (priv-app active)</string>
+    <string name="diag_status_missing">Missing required priv-app permissions</string>
+    <string name="diag_android_version">Android %1$s (API %2$d)</string>
+    <string name="diag_soc">SoC / Hardware</string>
+    <string name="diag_install_path">APK path</string>
+    <string name="diag_priv_flag">Installed as priv-app</string>
+    <string name="diag_permissions_header">Permissions</string>
+    <string name="diag_yes">Granted</string>
+    <string name="diag_no">Denied</string>
+    <string name="diag_true">Yes</string>
+    <string name="diag_false">No</string>
+
+    <!-- Reset all dialog -->
+    <string name="reset_all_title">Reset all resolutions?</string>
+    <string name="reset_all_body">This will restore %1$d modified app(s) back to 100%% native resolution and force-stop them.</string>
+    <string name="btn_reset_all_confirm">Reset all</string>
+
+    <!-- Feedback snackbars -->
+    <string name="msg_apply_failed">Failed to apply scale: %1$s</string>
+    <string name="msg_reapplied_summary">Re-applied %1$d of %2$d saved configuration(s)</string>
+    <string name="msg_nothing_to_reapply">No saved configurations to re-apply</string>
+    <string name="msg_reset_all_done">Restored %1$d app(s) to native resolution</string>
+    <string name="msg_launch_failed">Could not open %1$s</string>
+</resources>
