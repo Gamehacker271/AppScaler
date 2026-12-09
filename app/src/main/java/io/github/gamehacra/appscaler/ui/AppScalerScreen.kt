@@ -917,9 +917,11 @@ private fun DiagnosticsDialog(
 ) {
     val permissions = listOf(
         PrivilegeChecker.PERM_OVERRIDE_COMPAT to status.canOverrideCompat,
+        PrivilegeChecker.PERM_INTERACT_ACROSS_USERS to status.canInteractAcrossUsers,
         PrivilegeChecker.PERM_FORCE_STOP to status.canForceStop,
         PrivilegeChecker.PERM_READ_COMPAT to status.canReadCompat,
         PrivilegeChecker.PERM_LOG_COMPAT to status.canLogCompat,
+        PrivilegeChecker.PERM_OVERRIDE_COMPAT_ALL to status.canOverrideCompatAll,
         PrivilegeChecker.PERM_MANAGE_GAME_MODE to status.canManageGameMode
     )
 

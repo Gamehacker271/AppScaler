@@ -7,6 +7,12 @@
         android:name="android.permission.OVERRIDE_COMPAT_CHANGE_CONFIG_ON_RELEASE_BUILD"
         tools:ignore="ProtectedPermissions" />
     <uses-permission
+        android:name="android.permission.OVERRIDE_COMPAT_CHANGE_CONFIG"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.INTERACT_ACROSS_USERS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
         android:name="android.permission.READ_COMPAT_CHANGE_CONFIG"
         tools:ignore="ProtectedPermissions" />
     <uses-permission

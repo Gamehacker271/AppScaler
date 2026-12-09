@@ -77,6 +77,8 @@ Al ejecutar `./gradlew packageAll` (o el workflow de GitHub Actions en `.github/
 
 Declarados en [`AndroidManifest.xml`](app/src/main/AndroidManifest.xml) y permitidos en `privapp-permissions-io.github.gamehacra.appscaler.xml`:
 - `android.permission.OVERRIDE_COMPAT_CHANGE_CONFIG_ON_RELEASE_BUILD`
+- `android.permission.OVERRIDE_COMPAT_CHANGE_CONFIG`
+- `android.permission.INTERACT_ACROSS_USERS`
 - `android.permission.READ_COMPAT_CHANGE_CONFIG`
 - `android.permission.LOG_COMPAT_CHANGE`
 - `android.permission.FORCE_STOP_PACKAGES`

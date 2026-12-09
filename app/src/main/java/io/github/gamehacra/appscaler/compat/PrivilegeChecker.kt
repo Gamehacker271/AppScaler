@@ -9,6 +9,8 @@ data class PrivilegeStatus(
     val isSystemApp: Boolean,
     val isPrivilegedApp: Boolean,
     val canOverrideCompat: Boolean,
+    val canOverrideCompatAll: Boolean,
+    val canInteractAcrossUsers: Boolean,
     val canReadCompat: Boolean,
     val canLogCompat: Boolean,
     val canForceStop: Boolean,
@@ -19,12 +21,16 @@ data class PrivilegeStatus(
     val installPath: String
 ) {
     val isReady: Boolean
-        get() = canOverrideCompat && canForceStop
+        get() = canOverrideCompat && canForceStop && canInteractAcrossUsers
 }
 
 object PrivilegeChecker {
     const val PERM_OVERRIDE_COMPAT =
         "android.permission.OVERRIDE_COMPAT_CHANGE_CONFIG_ON_RELEASE_BUILD"
+    const val PERM_OVERRIDE_COMPAT_ALL =
+        "android.permission.OVERRIDE_COMPAT_CHANGE_CONFIG"
+    const val PERM_INTERACT_ACROSS_USERS =
+        "android.permission.INTERACT_ACROSS_USERS"
     const val PERM_READ_COMPAT = "android.permission.READ_COMPAT_CHANGE_CONFIG"
     const val PERM_LOG_COMPAT = "android.permission.LOG_COMPAT_CHANGE"
     const val PERM_FORCE_STOP = "android.permission.FORCE_STOP_PACKAGES"
@@ -43,6 +49,8 @@ object PrivilegeChecker {
             isSystemApp = isSystem,
             isPrivilegedApp = isPrivileged,
             canOverrideCompat = hasPermission(context, PERM_OVERRIDE_COMPAT),
+            canOverrideCompatAll = hasPermission(context, PERM_OVERRIDE_COMPAT_ALL),
+            canInteractAcrossUsers = hasPermission(context, PERM_INTERACT_ACROSS_USERS),
             canReadCompat = hasPermission(context, PERM_READ_COMPAT),
             canLogCompat = hasPermission(context, PERM_LOG_COMPAT),
             canForceStop = hasPermission(context, PERM_FORCE_STOP),
